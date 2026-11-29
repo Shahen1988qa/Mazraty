@@ -3,53 +3,62 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مزرعتي - محمد شاهين</title>
 <style>
-* { box-sizing: border-box; }
 body {
-  font-family: Arial, sans-serif;
+  font-family: Arial;
   background: #f0f5ed;
   margin: 0;
   color: #26352a;
-  text-align: center;
 }
 header {
   background: #236b38;
   color: white;
-  padding: 25px 10px;
+  text-align: center;
+  padding: 22px;
 }
-header h1 { margin: 0 0 10px; }
-main { padding: 15px; }
+main {
+  padding: 15px;
+  max-width: 600px;
+  margin: auto;
+}
 .card {
   background: white;
-  padding: 20px;
-  margin: 15px auto;
+  padding: 18px;
+  margin: 14px 0;
   border-radius: 12px;
-  max-width: 450px;
-  box-shadow: 0 2px 8px #ccc;
+  box-shadow: 0 2px 7px #ccc;
+}
+h2 { color: #236b38; }
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0 14px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+  font-size: 16px;
+  box-sizing: border-box;
 }
 button {
   background: #236b38;
   color: white;
-  border: none;
-  padding: 12px 25px;
-  border-radius: 8px;
-  font-size: 17px;
-  cursor: pointer;
-}
-button:hover { background: #174d28; }
-input {
-  width: 90%;
-  padding: 12px;
-  margin: 8px;
-  border: 1px solid #ccc;
+  border: 0;
+  padding: 12px 18px;
   border-radius: 8px;
   font-size: 16px;
+  cursor: pointer;
+}
+.delete { background: #b52d2d; }
+.animal {
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 9px;
 }
 footer {
+  text-align: center;
   padding: 20px;
-  color: #555;
 }
 </style>
 </head>
@@ -57,45 +66,139 @@ footer {
 
 <header>
 <h1>🌱 مزرعتي</h1>
-<p>نظام إدارة المزارع والثروة الحيوانية</p>
+<p>إدارة المزارع والثروة الحيوانية</p>
+<p>إعداد محمد شاهين</p>
 </header>
 
 <main>
 
 <div class="card">
-<h2>مرحباً بك في مزرعتي</h2>
-<p>إدارة مزارعك ومتابعة أعمالك بسهولة</p>
+<h2>🐄 إدارة المواشي</h2>
+<p>سجل وتابع الأبقار والعجول في مزرعتك</p>
 </div>
 
 <div class="card">
-<h3>🐄 إدارة المواشي</h3>
-<p>متابعة الأبقار والعجول وتسجيل بياناتها</p>
-<button onclick="alert('قريباً: إدارة المواشي')">دخول</button>
+<h2>➕ إضافة حيوان جديد</h2>
+
+<form id="animalForm">
+
+<label>نوع الحيوان</label>
+<select id="type" required>
+<option value="">اختر النوع</option>
+<option>بقرة</option>
+<option>عجل</option>
+<option>ثور</option>
+<option>جاموسة</option>
+<option>عجل جاموس</option>
+</select>
+
+<label>اسم أو رقم الحيوان</label>
+<input id="name" required placeholder="مثال: عجل رقم 001">
+
+<label>تاريخ الميلاد</label>
+<input id="birth" type="date">
+
+<label>الوزن بالكيلو</label>
+<input id="weight" type="number" min="0" placeholder="مثال: 150">
+
+<label>سعر الشراء بالجنيه</label>
+<input id="price" type="number" min="0" placeholder="سعر الشراء">
+
+<label>ملاحظات</label>
+<textarea id="notes" placeholder="ملاحظات عن الحيوان"></textarea>
+
+<button type="submit">حفظ بيانات الحيوان</button>
+</form>
 </div>
 
 <div class="card">
-<h3>🌾 إدارة المحاصيل</h3>
-<p>متابعة الأراضي والمحاصيل الزراعية</p>
-<button onclick="alert('قريباً: إدارة المحاصيل')">دخول</button>
-</div>
-
-<div class="card">
-<h3>💰 الحسابات</h3>
-<p>تسجيل المصروفات والإيرادات</p>
-<button onclick="alert('قريباً: الحسابات')">دخول</button>
-</div>
-
-<div class="card">
-<h3>🏡 إدارة المزارع</h3>
-<p>إدارة أكثر من مزرعة من حساب واحد</p>
-<button onclick="alert('قريباً: إدارة المزارع')">دخول</button>
+<h2>📋 الحيوانات المسجلة</h2>
+<p id="count">عدد الحيوانات: 0</p>
+<div id="animalList"></div>
 </div>
 
 </main>
 
 <footer>
-<p>إعداد وتطوير محمد شاهين © 2026</p>
+مزرعتي - محمد شاهين © 2026
 </footer>
+
+<script>
+const form = document.getElementById("animalForm");
+const list = document.getElementById("animalList");
+const count = document.getElementById("count");
+
+let animals = JSON.parse(localStorage.getItem("mazratyAnimals") || "[]");
+
+function saveData() {
+  localStorage.setItem("mazratyAnimals", JSON.stringify(animals));
+  showAnimals();
+}
+
+function showAnimals() {
+  list.replaceChildren();
+  count.textContent = "عدد الحيوانات: " + animals.length;
+
+  animals.forEach((animal, index) => {
+    const box = document.createElement("div");
+    box.className = "animal";
+
+    const title = document.createElement("h3");
+    title.textContent = "🐄 " + animal.type + " - " + animal.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      "تاريخ الميلاد: " + (animal.birth || "غير محدد") +
+      " | الوزن: " + (animal.weight || "غير محدد") + " كجم";
+
+    const price = document.createElement("p");
+    price.textContent = "سعر الشراء: " + (animal.price || "غير محدد") + " جنيه";
+
+    const notes = document.createElement("p");
+    notes.textContent = "ملاحظات: " + (animal.notes || "لا توجد");
+
+    const del = document.createElement("button");
+    del.textContent = "حذف السجل";
+    del.className = "delete";
+
+    del.addEventListener("click", () => {
+      if (confirm("هل تريد حذف بيانات هذا الحيوان؟")) {
+        animals.splice(index, 1);
+        saveData();
+      }
+    });
+
+    box.append(title, details, price, notes, del);
+    list.appendChild(box);
+  });
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const animal = {
+    type: document.getElementById("type").value,
+    name: document.getElementById("name").value.trim(),
+    birth: document.getElementById("birth").value,
+    weight: document.getElementById("weight").value,
+    price: document.getElementById("price").value,
+    notes: document.getElementById("notes").value.trim()
+  };
+
+  if (!animal.type || !animal.name) {
+    alert("من فضلك أدخل نوع الحيوان واسمه");
+    return;
+  }
+
+  animals.push(animal);
+  saveData();
+  form.reset();
+
+  alert("تم حفظ بيانات الحيوان بنجاح 🌱");
+});
+
+showAnimals();
+</script>
 
 </body>
 </html>
