@@ -28,6 +28,10 @@ button{background:#236b38;color:white;border:0;padding:12px 17px;border-radius:8
 
 <div class="card">
 <h2>🐄 إدارة المواشي</h2>
+ <div class="card" onclick="showCrops()">
+<h2>🌾 إدارة المحاصيل</h2>
+<p>إضافة ومتابعة المحاصيل الزراعية</p>
+ </div>
 <p>إضافة ومتابعة الأبقار والعجول</p>
 </div>
 
@@ -91,7 +95,9 @@ button{background:#236b38;color:white;border:0;padding:12px 17px;border-radius:8
 <footer style="text-align:center;padding:20px">
 مزرعتي - محمد شاهين © 2026
 </footer>
-
+function showCrops() {
+    alert("قريباً إدارة المحاصيل الزراعية 🌾");
+}
 <script>
 let animals=JSON.parse(localStorage.getItem("mazratyAnimals")||"[]");
 let health=JSON.parse(localStorage.getItem("mazratyHealth")||"{}");
