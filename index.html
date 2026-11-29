@@ -91,6 +91,39 @@ button{background:#236b38;color:white;border:0;padding:12px 17px;border-radius:8
 <button type="button" onclick="closeHealth()">إغلاق الملف الصحي</button>
 </div>
 
+<section id="cropsSection" style="display:none;padding:15px">
+<h2>🌾 إدارة المحاصيل الزراعية</h2>
+
+<form id="cropForm" onsubmit="saveCrop(event)">
+<label>اسم المحصول</label>
+<select id="cropName" required>
+<option value="">اختر المحصول</option>
+<option>قمح</option>
+<option>ذرة</option>
+<option>برسيم</option>
+<option>فول</option>
+<option>أرز</option>
+<option>خضروات</option>
+<option>محصول آخر</option>
+</select>
+
+<label>مساحة الأرض بالفدان</label>
+<input id="cropArea" type="number" step="0.01" required>
+
+<label>تاريخ الزراعة</label>
+<input id="cropDate" type="date" required>
+
+<label>اسم قطعة الأرض</label>
+<input id="cropLand" required>
+
+<button type="submit">حفظ المحصول</button>
+</form>
+
+<h3>المحاصيل المسجلة</h3>
+<div id="cropList"></div>
+<button type="button" onclick="closeCrops()">إغلاق إدارة المحاصيل</button>
+</section>
+
 </main>
 <footer style="text-align:center;padding:20px">
 مزرعتي - محمد شاهين © 2026
@@ -104,6 +137,50 @@ let health=JSON.parse(localStorage.getItem("mazratyHealth")||"{}");
 let selectedAnimal=-1;
 function showCrops(){
     alert("أهلاً بك في إدارة المحاصيل الزراعية 🌾");
+}let crops = JSON.parse(localStorage.getItem("mazratyCrops") || "[]");
+
+function showCrops()displayCrops(); {
+    let section = document.getElementById("cropsSection");
+
+    if (!section) {
+        alert("قسم المحاصيل لم يتم إنشاؤه بعد");
+        return;
+    }
+
+    section.style.display = "block";
+}
+
+function saveCrop(event) {function displayCrops() {
+    let list = document.getElementById("cropList");
+    list.innerHTML = "";
+
+    crops.forEach((crop, index) => {
+        list.innerHTML += `
+            <div class="card">
+                <h3>${crop.name}</h3>
+                <p>المساحة: ${crop.area} فدان</p>
+                <p>تاريخ الزراعة: ${crop.date}</p>
+                <p>قطعة الأرض: ${crop.land}</p>
+            </div>
+        `;
+    });
+}
+
+function closeCrops() {
+    document.getElementById("cropsSection").style.display = "none";
+}
+    event.preventDefault();
+
+    let crop = {
+        name: document.getElementById("cropName").value,
+        area: document.getElementById("cropArea").value,
+        date: document.getElementById("cropDate").value,
+        land: document.getElementById("cropLand").value
+    };
+
+    alert("تم حفظ المحصول بنجاح 🌾");
+                          displayCrops();
+    event.target.reset();
 }
 function saveAnimals(){
  localStorage.setItem("mazratyAnimals",JSON.stringify(animals));
