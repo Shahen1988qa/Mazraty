@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,49 +6,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مزرعتي - محمد شاهين</title>
 <style>
+* { box-sizing: border-box; }
 body {
-  font-family: Arial;
-  background: #f1f5f0;
+  font-family: Arial, sans-serif;
+  background: #f0f5ed;
   margin: 0;
+  color: #26352a;
   text-align: center;
 }
 header {
-  background: #176b3a;
+  background: #236b38;
   color: white;
-  padding: 25px;
+  padding: 25px 10px;
 }
-h1 { margin: 0; }
-.container { padding: 20px; }
+header h1 { margin: 0 0 10px; }
+main { padding: 15px; }
 .card {
   background: white;
+  padding: 20px;
   margin: 15px auto;
-  padding: 22px;
-  border-radius: 15px;
-  max-width: 400px;
+  border-radius: 12px;
+  max-width: 450px;
   box-shadow: 0 2px 8px #ccc;
-  font-size: 19px;
+}
+button {
+  background: #236b38;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:hover { background: #174d28; }
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
 }
 footer {
-  color: #666;
-  margin: 30px;
+  padding: 20px;
+  color: #555;
 }
 </style>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script></head>
+</head>
 <body>
+
 <header>
 <h1>🌱 مزرعتي</h1>
-<p>إدارة مزارعك بسهولة</p>
+<p>نظام إدارة المزارع والثروة الحيوانية</p>
 </header>
-<div class="container">
-<div class="card">🐄 إدارة المواشي</div>
-<div class="card">🌾 إدارة المحاصيل</div>
-<div class="card">💰 المصروفات والإيرادات</div>
-<div class="card">📋 التقارير</div>
-<div class="card">🏡 إدارة المزارع</div>
+
+<main>
+
+<div class="card">
+<h2>مرحباً بك في مزرعتي</h2>
+<p>إدارة مزارعك ومتابعة أعمالك بسهولة</p>
 </div>
+
+<div class="card">
+<h3>🐄 إدارة المواشي</h3>
+<p>متابعة الأبقار والعجول وتسجيل بياناتها</p>
+<button onclick="alert('قريباً: إدارة المواشي')">دخول</button>
+</div>
+
+<div class="card">
+<h3>🌾 إدارة المحاصيل</h3>
+<p>متابعة الأراضي والمحاصيل الزراعية</p>
+<button onclick="alert('قريباً: إدارة المحاصيل')">دخول</button>
+</div>
+
+<div class="card">
+<h3>💰 الحسابات</h3>
+<p>تسجيل المصروفات والإيرادات</p>
+<button onclick="alert('قريباً: الحسابات')">دخول</button>
+</div>
+
+<div class="card">
+<h3>🏡 إدارة المزارع</h3>
+<p>إدارة أكثر من مزرعة من حساب واحد</p>
+<button onclick="alert('قريباً: إدارة المزارع')">دخول</button>
+</div>
+
+</main>
+
 <footer>
-تطوير محمد شاهين
+<p>إعداد وتطوير محمد شاهين © 2026</p>
 </footer>
+
 </body>
 </html>
