@@ -102,7 +102,9 @@ function showCrops() {
 let animals=JSON.parse(localStorage.getItem("mazratyAnimals")||"[]");
 let health=JSON.parse(localStorage.getItem("mazratyHealth")||"{}");
 let selectedAnimal=-1;
-
+function showCrops(){
+    alert("أهلاً بك في إدارة المحاصيل الزراعية 🌾");
+}
 function saveAnimals(){
  localStorage.setItem("mazratyAnimals",JSON.stringify(animals));
  showAnimals();
