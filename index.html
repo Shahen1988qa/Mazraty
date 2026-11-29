@@ -6,199 +6,187 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مزرعتي - محمد شاهين</title>
 <style>
-body {
-  font-family: Arial;
-  background: #f0f5ed;
-  margin: 0;
-  color: #26352a;
-}
-header {
-  background: #236b38;
-  color: white;
-  text-align: center;
-  padding: 22px;
-}
-main {
-  padding: 15px;
-  max-width: 600px;
-  margin: auto;
-}
-.card {
-  background: white;
-  padding: 18px;
-  margin: 14px 0;
-  border-radius: 12px;
-  box-shadow: 0 2px 7px #ccc;
-}
-h2 { color: #236b38; }
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0 14px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 16px;
-  box-sizing: border-box;
-}
-button {
-  background: #236b38;
-  color: white;
-  border: 0;
-  padding: 12px 18px;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
-.delete { background: #b52d2d; }
-.animal {
-  border: 1px solid #ddd;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 9px;
-}
-footer {
-  text-align: center;
-  padding: 20px;
-}
+body{font-family:Arial;background:#f0f5ed;margin:0;color:#26352a}
+header{background:#236b38;color:white;text-align:center;padding:20px}
+main{padding:14px;max-width:600px;margin:auto}
+.card{background:white;padding:17px;margin:14px 0;border-radius:12px;box-shadow:0 2px 7px #ccc}
+h2{color:#236b38}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccc;border-radius:7px;font-size:16px;box-sizing:border-box}
+button{background:#236b38;color:white;border:0;padding:12px 17px;border-radius:8px;font-size:16px;margin:4px;cursor:pointer}
+.delete{background:#b52d2d}
+.animal{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:9px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🌱 مزرعتي</h1>
 <p>إدارة المزارع والثروة الحيوانية</p>
 <p>إعداد محمد شاهين</p>
 </header>
-
 <main>
 
 <div class="card">
 <h2>🐄 إدارة المواشي</h2>
-<p>سجل وتابع الأبقار والعجول في مزرعتك</p>
+<p>إضافة ومتابعة الأبقار والعجول</p>
 </div>
 
 <div class="card">
-<h2>➕ إضافة حيوان جديد</h2>
-
+<h2>➕ إضافة حيوان</h2>
 <form id="animalForm">
-
 <label>نوع الحيوان</label>
 <select id="type" required>
 <option value="">اختر النوع</option>
-<option>بقرة</option>
-<option>عجل</option>
-<option>ثور</option>
-<option>جاموسة</option>
+<option>بقرة</option><option>عجل</option>
+<option>ثور</option><option>جاموسة</option>
 <option>عجل جاموس</option>
 </select>
-
 <label>اسم أو رقم الحيوان</label>
-<input id="name" required placeholder="مثال: عجل رقم 001">
-
+<input id="name" required>
 <label>تاريخ الميلاد</label>
 <input id="birth" type="date">
-
 <label>الوزن بالكيلو</label>
-<input id="weight" type="number" min="0" placeholder="مثال: 150">
-
+<input id="weight" type="number">
 <label>سعر الشراء بالجنيه</label>
-<input id="price" type="number" min="0" placeholder="سعر الشراء">
-
+<input id="price" type="number">
 <label>ملاحظات</label>
-<textarea id="notes" placeholder="ملاحظات عن الحيوان"></textarea>
-
+<textarea id="notes"></textarea>
 <button type="submit">حفظ بيانات الحيوان</button>
 </form>
 </div>
 
 <div class="card">
 <h2>📋 الحيوانات المسجلة</h2>
-<p id="count">عدد الحيوانات: 0</p>
+<p id="count"></p>
 <div id="animalList"></div>
 </div>
 
-</main>
+<div class="card hidden" id="healthCard">
+<h2>🩺 الملف الصحي للحيوان</h2>
+<h3 id="healthName"></h3>
+<form id="healthForm">
+<label>نوع السجل</label>
+<select id="healthType" required>
+<option value="">اختر</option>
+<option>تحصين أو تطعيم</option>
+<option>علاج أو دواء</option>
+<option>كشف بيطري</option>
+</select>
+<label>التاريخ</label>
+<input id="healthDate" type="date" required>
+<label>اسم الدواء أو التحصين</label>
+<input id="medicine" required>
+<label>اسم الطبيب البيطري</label>
+<input id="vet">
+<label>الملاحظات</label>
+<textarea id="healthNotes"></textarea>
+<button type="submit">حفظ السجل الصحي</button>
+</form>
+<h3>السجل الصحي السابق</h3>
+<div id="healthList"></div>
+<button type="button" onclick="closeHealth()">إغلاق الملف الصحي</button>
+</div>
 
-<footer>
+</main>
+<footer style="text-align:center;padding:20px">
 مزرعتي - محمد شاهين © 2026
 </footer>
 
 <script>
-const form = document.getElementById("animalForm");
-const list = document.getElementById("animalList");
-const count = document.getElementById("count");
+let animals=JSON.parse(localStorage.getItem("mazratyAnimals")||"[]");
+let health=JSON.parse(localStorage.getItem("mazratyHealth")||"{}");
+let selectedAnimal=-1;
 
-let animals = JSON.parse(localStorage.getItem("mazratyAnimals") || "[]");
-
-function saveData() {
-  localStorage.setItem("mazratyAnimals", JSON.stringify(animals));
-  showAnimals();
+function saveAnimals(){
+ localStorage.setItem("mazratyAnimals",JSON.stringify(animals));
+ showAnimals();
 }
 
-function showAnimals() {
-  list.replaceChildren();
-  count.textContent = "عدد الحيوانات: " + animals.length;
-
-  animals.forEach((animal, index) => {
-    const box = document.createElement("div");
-    box.className = "animal";
-
-    const title = document.createElement("h3");
-    title.textContent = "🐄 " + animal.type + " - " + animal.name;
-
-    const details = document.createElement("p");
-    details.textContent =
-      "تاريخ الميلاد: " + (animal.birth || "غير محدد") +
-      " | الوزن: " + (animal.weight || "غير محدد") + " كجم";
-
-    const price = document.createElement("p");
-    price.textContent = "سعر الشراء: " + (animal.price || "غير محدد") + " جنيه";
-
-    const notes = document.createElement("p");
-    notes.textContent = "ملاحظات: " + (animal.notes || "لا توجد");
-
-    const del = document.createElement("button");
-    del.textContent = "حذف السجل";
-    del.className = "delete";
-
-    del.addEventListener("click", () => {
-      if (confirm("هل تريد حذف بيانات هذا الحيوان؟")) {
-        animals.splice(index, 1);
-        saveData();
-      }
-    });
-
-    box.append(title, details, price, notes, del);
-    list.appendChild(box);
-  });
+function showAnimals(){
+ let list=document.getElementById("animalList");
+ list.replaceChildren();
+ document.getElementById("count").textContent="عدد الحيوانات: "+animals.length;
+ animals.forEach((a,i)=>{
+  let box=document.createElement("div");
+  box.className="animal";
+  let title=document.createElement("h3");
+  title.textContent="🐄 "+a.type+" - "+a.name;
+  let details=document.createElement("p");
+  details.textContent="الوزن: "+(a.weight||"غير محدد")+" كجم";
+  let price=document.createElement("p");
+  price.textContent="سعر الشراء: "+(a.price||"غير محدد")+" جنيه";
+  let open=document.createElement("button");
+  open.textContent="الملف الصحي";
+  open.onclick=()=>openHealth(i);
+  box.append(title,details,price,open);
+  list.append(box);
+ });
 }
 
-form.addEventListener("submit", function(event) {
-  event.preventDefault();
+document.getElementById("animalForm").onsubmit=function(e){
+ e.preventDefault();
+ animals.push({
+  type:type.value,name:name.value.trim(),
+  birth:birth.value,weight:weight.value,
+  price:price.value,notes:notes.value
+ });
+ saveAnimals();
+ this.reset();
+ alert("تم حفظ الحيوان بنجاح");
+};
 
-  const animal = {
-    type: document.getElementById("type").value,
-    name: document.getElementById("name").value.trim(),
-    birth: document.getElementById("birth").value,
-    weight: document.getElementById("weight").value,
-    price: document.getElementById("price").value,
-    notes: document.getElementById("notes").value.trim()
-  };
+function openHealth(i){
+ selectedAnimal=i;
+ document.getElementById("healthCard").classList.remove("hidden");
+ document.getElementById("healthName").textContent=
+ animals[i].type+" - "+animals[i].name;
+ showHealth();
+ document.getElementById("healthCard").scrollIntoView();
+}
 
-  if (!animal.type || !animal.name) {
-    alert("من فضلك أدخل نوع الحيوان واسمه");
-    return;
-  }
+function showHealth(){
+ let box=document.getElementById("healthList");
+ box.replaceChildren();
+ let records=health[selectedAnimal]||[];
+ records.forEach(r=>{
+  let item=document.createElement("div");
+  item.className="animal";
+  let title=document.createElement("h4");
+  title.textContent=r.type;
+  let details=document.createElement("p");
+  details.textContent="التاريخ: "+r.date+" | "+r.medicine;
+  let vet=document.createElement("p");
+  vet.textContent="الطبيب: "+(r.vet||"غير محدد");
+  let notes=document.createElement("p");
+  notes.textContent="ملاحظات: "+(r.notes||"لا توجد");
+  item.append(title,details,vet,notes);
+  box.append(item);
+ });
+}
 
-  animals.push(animal);
-  saveData();
-  form.reset();
+document.getElementById("healthForm").onsubmit=function(e){
+ e.preventDefault();
+ if(selectedAnimal<0)return;
+ if(!health[selectedAnimal])health[selectedAnimal]=[];
+ health[selectedAnimal].push({
+  type:healthType.value,
+  date:healthDate.value,
+  medicine:medicine.value,
+  vet:vet.value,
+  notes:healthNotes.value
+ });
+ localStorage.setItem("mazratyHealth",JSON.stringify(health));
+ this.reset();
+ showHealth();
+ alert("تم حفظ السجل الصحي بنجاح");
+};
 
-  alert("تم حفظ بيانات الحيوان بنجاح 🌱");
-});
+function closeHealth(){
+ document.getElementById("healthCard").classList.add("hidden");
+ selectedAnimal=-1;
+}
 
 showAnimals();
 </script>
-
 </body>
 </html>
