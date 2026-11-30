@@ -2,74 +2,79 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مزرعتي - محمد شاهين</title>
 <style>
-body{font-family:Arial;background:#f2f5f2;margin:0;color:#222}
-header{background:#176b3a;color:white;text-align:center;padding:20px}
-main{padding:15px}
-.card{background:white;padding:18px;margin:12px 0;border-radius:12px;box-shadow:0 2px 6px #ccc}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f2f5f2;margin:0;color:#222}
+header{background:#176b3a;color:white;text-align:center;padding:18px}
+main{padding:12px;max-width:850px;margin:auto}
+.card{background:white;padding:16px;margin:12px 0;border-radius:12px;box-shadow:0 2px 6px #ccc}
 button{background:#176b3a;color:white;border:0;padding:12px;border-radius:7px;margin:5px;cursor:pointer}
-input,select,textarea{width:100%;padding:11px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:6px}
+input,select,textarea{width:100%;padding:11px;margin:8px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:6px;font-size:15px}
 section{display:none}
-.item{background:#f4f4f4;padding:12px;margin:8px 0;border-radius:8px}
+.item{background:#f4f4f4;padding:12px;margin:8px 0;border-radius:8px;line-height:1.9;overflow-wrap:anywhere}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menu button{min-height:70px;font-size:16px}
+.stat{background:#eaf4ed;padding:13px;border-radius:8px;margin:8px 0}
+.income{color:green;font-weight:bold}
+.expense{color:#b3261e;font-weight:bold}
+.danger{background:#b3261e}
+.small{font-size:13px;color:#666}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🌾 مزرعتي</h1>
-<p>إدارة المزارع والمواشي والمحاصيل</p>
+<p>إدارة المزارع والمواشي والمحاصيل والحسابات</p>
 <p>إعداد: محمد شاهين</p>
 </header>
-
 <main>
-
 <div id="home">
-<div class="card" onclick="showAnimals()">
-<h2>🐄 إدارة المواشي</h2>
-<p>إضافة وعرض الحيوانات</p>
+<div class="card">
+<h2>🏡 المزرعة الحالية</h2>
+<select id="farmSelector" onchange="selectFarm(this.value)"></select>
+<button onclick="showFarms()">إدارة المزارع</button>
+</div>
+<div class="card">
+<h2>أقسام البرنامج</h2>
+<div class="menu">
+<button onclick="showAnimals()">🐄 المواشي</button>
+<button onclick="showCrops()">🌾 المحاصيل</button>
+<button onclick="showAccounts()">💰 الحسابات</button>
+<button onclick="showHealth()">📋 الملف الصحي</button>
+</div>
+</div>
+<div class="card"><h3>ملخص المزرعة</h3><div id="homeSummary"></div></div>
 </div>
 
-<div class="card" onclick="showCrops()">
-<h2>🌾 إدارة المحاصيل</h2>
-<p>إضافة ومتابعة المحاصيل الزراعية</p>
+<section id="farmsSection">
+<div class="card">
+<h2>🏡 إضافة مزرعة</h2>
+<form id="farmForm">
+<label>اسم المزرعة</label><input id="farmName" required>
+<label>الموقع</label><input id="farmLocation">
+<button type="submit">حفظ المزرعة</button>
+</form>
 </div>
-</div>
+<div class="card"><h3>المزارع المسجلة</h3><div id="farmList"></div></div>
+<button onclick="goHome()">الرئيسية</button>
+</section>
 
 <section id="animalsSection">
 <div class="card">
 <h2>🐄 إضافة حيوان</h2>
 <form id="animalForm">
-<label>اسم الحيوان أو رقمه</label>
-<input id="animalName" required>
-
-<label>نوع الحيوان</label>
-<select id="animalType">
-<option>بقرة</option>
-<option>جاموسة</option>
-<option>عجل</option>
-<option>عجلة</option>
-</select>
-
-<label>العمر</label>
-<input id="animalAge">
-
-<label>الوزن بالكيلو</label>
-<input id="animalWeight" type="number">
-
-<label>ملاحظات</label>
-<textarea id="animalNotes"></textarea>
-
+<label>اسم الحيوان أو رقمه</label><input id="animalName" required>
+<label>النوع</label>
+<select id="animalType"><option>بقرة</option><option>جاموسة</option><option>عجل</option><option>عجلة</option></select>
+<label>العمر</label><input id="animalAge">
+<label>الوزن بالكيلو</label><input id="animalWeight" type="number" min="0">
+<label>ملاحظات</label><textarea id="animalNotes"></textarea>
 <button type="submit">حفظ الحيوان</button>
 </form>
 </div>
-
-<div class="card">
-<h3>الحيوانات المسجلة</h3>
-<div id="animalList"></div>
-</div>
-
+<div class="card"><h3>الحيوانات المسجلة</h3><div id="animalList"></div></div>
 <button onclick="goHome()">الرئيسية</button>
 </section>
 
@@ -77,203 +82,200 @@ section{display:none}
 <div class="card">
 <h2>📋 الملف الصحي</h2>
 <form id="healthForm">
-<label>اسم الحيوان</label>
-<input id="healthAnimal" required>
-
-<label>تاريخ الحالة</label>
-<input id="healthDate" type="date" required>
-
-<label>الحالة الصحية</label>
-<textarea id="healthDetails" required></textarea>
-
-<label>العلاج أو الملاحظات</label>
-<textarea id="healthTreatment"></textarea>
-
-<button type="submit">حفظ الملف الصحي</button>
+<label>الحيوان</label><select id="healthAnimal" required></select>
+<label>تاريخ الحالة</label><input id="healthDate" type="date" required>
+<label>الحالة الصحية</label><textarea id="healthDetails" required></textarea>
+<label>العلاج والملاحظات</label><textarea id="healthTreatment"></textarea>
+<button type="submit">حفظ الحالة</button>
 </form>
 </div>
-
-<div class="card">
-<h3>السجل الصحي</h3>
-<div id="healthList"></div>
-</div>
-
+<div class="card"><h3>السجل الصحي</h3><div id="healthList"></div></div>
 <button onclick="showAnimals()">العودة للمواشي</button>
+<button onclick="goHome()">الرئيسية</button>
 </section>
 
 <section id="cropsSection">
 <div class="card">
-<h2>🌾 إدارة المحاصيل الزراعية</h2>
-
+<h2>🌾 إضافة محصول</h2>
 <form id="cropForm">
 <label>اسم المحصول</label>
 <select id="cropName" required>
-<option value="">اختر المحصول</option>
-<option>قمح</option>
-<option>ذرة</option>
-<option>برسيم</option>
-<option>فول</option>
-<option>أرز</option>
-<option>خضروات</option>
-<option>محصول آخر</option>
+<option value="">اختر المحصول</option><option>قمح</option><option>ذرة</option><option>برسيم</option><option>فول</option><option>أرز</option><option>خضروات</option><option>محصول آخر</option>
 </select>
-
-<label>مساحة الأرض بالفدان</label>
-<input id="cropArea" type="number" step="0.01" required>
-
-<label>تاريخ الزراعة</label>
-<input id="cropDate" type="date" required>
-
-<label>اسم قطعة الأرض</label>
-<input id="cropLand" required>
-
+<label>المساحة بالفدان</label><input id="cropArea" type="number" min="0.01" step="0.01" required>
+<label>تاريخ الزراعة</label><input id="cropDate" type="date" required>
+<label>قطعة الأرض</label><input id="cropLand" required>
 <button type="submit">حفظ المحصول</button>
 </form>
 </div>
-
-<div class="card">
-<h3>المحاصيل المسجلة</h3>
-<div id="cropList"></div>
-</div>
-
+<div class="card"><h3>المحاصيل المسجلة</h3><div id="cropList"></div></div>
 <button onclick="goHome()">الرئيسية</button>
 </section>
 
+<section id="accountsSection">
+<div class="card">
+<h2>💰 الحسابات المالية</h2><h3 id="accountFarmName"></h3>
+<div class="stat">إجمالي الإيرادات: <strong id="totalIncome">0</strong> جنيه</div>
+<div class="stat">إجمالي المصروفات: <strong id="totalExpense">0</strong> جنيه</div>
+<div class="stat">صافي الربح أو الخسارة: <strong id="netProfit">0</strong> جنيه</div>
+</div>
+<div class="card">
+<h3>➕ تسجيل حركة مالية</h3>
+<form id="accountForm">
+<label>نوع الحركة</label>
+<select id="accountType"><option value="income">إيراد</option><option value="expense">مصروف</option></select>
+<label>البند</label>
+<select id="accountCategory">
+<option>بيع مواشي</option><option>بيع محاصيل</option><option>شراء مواشي</option><option>أعلاف</option><option>أدوية وعلاج</option><option>أسمدة ومبيدات</option><option>عمالة</option><option>ري ومياه</option><option>نقل ووقود</option><option>إيرادات أخرى</option><option>مصروفات أخرى</option>
+</select>
+<label>المبلغ بالجنيه</label><input id="accountAmount" type="number" min="0.01" step="0.01" required>
+<label>التاريخ</label><input id="accountDate" type="date" required>
+<label>التفاصيل</label><textarea id="accountNotes"></textarea>
+<button type="submit">حفظ الحركة المالية</button>
+</form>
+</div>
+<div class="card"><h3>📒 سجل الحسابات</h3><div id="accountList"></div></div>
+<button onclick="goHome()">الرئيسية</button>
+</section>
 </main>
 
 <script>
-let animals = JSON.parse(localStorage.getItem("animals") || "[]");
-let health = JSON.parse(localStorage.getItem("health") || "[]");
-let crops = JSON.parse(localStorage.getItem("crops") || "[]");
+function read(key, fallback){
+ try { const value=JSON.parse(localStorage.getItem(key)); return Array.isArray(value)?value:fallback; }
+ catch(e){ return fallback; }
+}
+function makeId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function esc(value){
+ return String(value==null?"":value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+function money(value){return Number(value||0).toLocaleString("ar-EG",{maximumFractionDigits:2});}
 
+let farms=read("mz_farms",[]);
+let selectedFarm=localStorage.getItem("mz_selected")||"";
+let animals=read("mz_animals",read("animals",[]));
+let health=read("mz_health",read("health",[]));
+let crops=read("mz_crops",read("crops",[]));
+let accounts=read("mz_accounts",[]);
+
+function save(){
+ localStorage.setItem("mz_farms",JSON.stringify(farms));
+ localStorage.setItem("mz_selected",selectedFarm);
+ localStorage.setItem("mz_animals",JSON.stringify(animals));
+ localStorage.setItem("mz_health",JSON.stringify(health));
+ localStorage.setItem("mz_crops",JSON.stringify(crops));
+ localStorage.setItem("mz_accounts",JSON.stringify(accounts));
+}
+function currentFarm(){return farms.find(f=>f.id===selectedFarm);}
+function records(list){return list.filter(x=>x.farmId===selectedFarm);}
+function initialize(){
+ if(!farms.length) farms.push({id:makeId(),name:"مزرعتي الرئيسية",location:""});
+ selectedFarm=farms.some(f=>f.id===selectedFarm)?selectedFarm:farms[0].id;
+ [animals,health,crops].forEach(list=>list.forEach(x=>{if(!x.farmId)x.farmId=farms[0].id;}));
+ save(); updateSelector(); updateHome();
+}
+function updateSelector(){
+ document.getElementById("farmSelector").innerHTML=farms.map(f=>`<option value="${esc(f.id)}" ${f.id===selectedFarm?"selected":""}>${esc(f.name)}</option>`).join("");
+}
+function selectFarm(value){selectedFarm=value;save();updateHome();}
 function hideAll(){
-document.getElementById("home").style.display="none";
-document.getElementById("animalsSection").style.display="none";
-document.getElementById("healthSection").style.display="none";
-document.getElementById("cropsSection").style.display="none";
+ document.getElementById("home").style.display="none";
+ document.querySelectorAll("main section").forEach(s=>s.style.display="none");
 }
+function goHome(){hideAll();document.getElementById("home").style.display="block";updateHome();}
+function showFarms(){hideAll();document.getElementById("farmsSection").style.display="block";displayFarms();}
+function showAnimals(){hideAll();document.getElementById("animalsSection").style.display="block";displayAnimals();}
+function showCrops(){hideAll();document.getElementById("cropsSection").style.display="block";displayCrops();}
+function showAccounts(){hideAll();document.getElementById("accountsSection").style.display="block";displayAccounts();}
+function showHealth(){hideAll();document.getElementById("healthSection").style.display="block";updateAnimalOptions();displayHealth();}
 
-function goHome(){
-hideAll();
-document.getElementById("home").style.display="block";
+function updateHome(){
+ updateSelector();
+ const a=records(animals).length,c=records(crops).length,tx=records(accounts);
+ const inc=tx.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.amount),0);
+ const exp=tx.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount),0);
+ document.getElementById("homeSummary").innerHTML=
+ `<div class="stat">المواشي: ${a} حيوان</div>
+ <div class="stat">المحاصيل: ${c} سجل</div>
+ <div class="stat">الإيرادات: ${money(inc)} جنيه</div>
+ <div class="stat">المصروفات: ${money(exp)} جنيه</div>
+ <div class="stat">الصافي: ${money(inc-exp)} جنيه</div>`;
 }
-
-function showAnimals(){
-hideAll();
-document.getElementById("animalsSection").style.display="block";
-displayAnimals();
+document.getElementById("farmForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ farms.push({id:makeId(),name:document.getElementById("farmName").value.trim(),location:document.getElementById("farmLocation").value.trim()});
+ selectedFarm=farms[farms.length-1].id;save();this.reset();displayFarms();updateSelector();
+ alert("تمت إضافة المزرعة بنجاح");
+});
+function displayFarms(){
+ document.getElementById("farmList").innerHTML=farms.map(f=>
+ `<div class="item"><strong>${esc(f.name)}</strong><br>الموقع: ${esc(f.location||"غير محدد")}<br>
+ <button onclick="chooseFarm('${esc(f.id)}')">اختيار المزرعة</button></div>`).join("");
 }
-
-function showCrops(){
-hideAll();
-document.getElementById("cropsSection").style.display="block";
-displayCrops();
-}
-
-function showHealth(name){
-hideAll();
-document.getElementById("healthSection").style.display="block";
-document.getElementById("healthAnimal").value=name;
-displayHealth(name);
-}
+function chooseFarm(id){selectedFarm=id;save();goHome();}
 
 document.getElementById("animalForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-animals.push({
-name:document.getElementById("animalName").value,
-type:document.getElementById("animalType").value,
-age:document.getElementById("animalAge").value,
-weight:document.getElementById("animalWeight").value,
-notes:document.getElementById("animalNotes").value
+ e.preventDefault();
+ animals.push({id:makeId(),farmId:selectedFarm,name:document.getElementById("animalName").value.trim(),type:document.getElementById("animalType").value,age:document.getElementById("animalAge").value,weight:document.getElementById("animalWeight").value,notes:document.getElementById("animalNotes").value});
+ save();this.reset();displayAnimals();updateHome();alert("تم حفظ الحيوان بنجاح");
 });
-
-localStorage.setItem("animals",JSON.stringify(animals));
-this.reset();
-displayAnimals();
-alert("تم حفظ الحيوان بنجاح");
-});
-
 function displayAnimals(){
-let list=document.getElementById("animalList");
-list.innerHTML="";
-
-animals.forEach(function(a,i){
-list.innerHTML+=`
-<div class="item">
-<strong>${a.name}</strong><br>
-النوع: ${a.type}<br>
-العمر: ${a.age}<br>
-الوزن: ${a.weight} كجم<br>
-الملاحظات: ${a.notes}<br>
-<button onclick="showHealth('${String(a.name).replace(/'/g,"\\'")}')">الملف الصحي</button>
-</div>`;
-});
+ document.getElementById("animalList").innerHTML=records(animals).map(a=>
+ `<div class="item"><strong>${esc(a.name)}</strong><br>النوع: ${esc(a.type)}<br>العمر: ${esc(a.age)}<br>الوزن: ${esc(a.weight)} كجم<br>ملاحظات: ${esc(a.notes)}
+ <br><button onclick="showHealthFor('${esc(a.id)}')">الملف الصحي</button></div>`).join("")||"لا توجد حيوانات مسجلة";
 }
-
+function updateAnimalOptions(){
+ document.getElementById("healthAnimal").innerHTML='<option value="">اختر الحيوان</option>'+records(animals).map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
+}
+function showHealthFor(animalId){showHealth();document.getElementById("healthAnimal").value=animalId;}
 document.getElementById("healthForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-health.push({
-name:document.getElementById("healthAnimal").value,
-date:document.getElementById("healthDate").value,
-details:document.getElementById("healthDetails").value,
-treatment:document.getElementById("healthTreatment").value
+ e.preventDefault();
+ health.push({id:makeId(),farmId:selectedFarm,animalId:document.getElementById("healthAnimal").value,date:document.getElementById("healthDate").value,details:document.getElementById("healthDetails").value,treatment:document.getElementById("healthTreatment").value});
+ save();this.reset();displayHealth();alert("تم حفظ الملف الصحي");
 });
-
-localStorage.setItem("health",JSON.stringify(health));
-this.reset();
-displayHealth(document.getElementById("healthAnimal").value);
-alert("تم حفظ الملف الصحي");
-});
-
-function displayHealth(name){
-let list=document.getElementById("healthList");
-list.innerHTML="";
-
-health.filter(h=>h.name===name).forEach(function(h){
-list.innerHTML+=`
-<div class="item">
-التاريخ: ${h.date}<br>
-الحالة: ${h.details}<br>
-العلاج: ${h.treatment}
-</div>`;
-});
+function displayHealth(){
+ document.getElementById("healthList").innerHTML=records(health).map(h=>{
+ const animal=animals.find(a=>a.id===h.animalId);
+ return `<div class="item">الحيوان: ${esc(animal?animal.name:"غير معروف")}<br>التاريخ: ${esc(h.date)}<br>الحالة: ${esc(h.details)}<br>العلاج: ${esc(h.treatment)}</div>`;
+ }).join("")||"لا توجد سجلات صحية";
 }
 
 document.getElementById("cropForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-crops.push({
-name:document.getElementById("cropName").value,
-area:document.getElementById("cropArea").value,
-date:document.getElementById("cropDate").value,
-land:document.getElementById("cropLand").value
+ e.preventDefault();
+ crops.push({id:makeId(),farmId:selectedFarm,name:document.getElementById("cropName").value,area:document.getElementById("cropArea").value,date:document.getElementById("cropDate").value,land:document.getElementById("cropLand").value.trim()});
+ save();this.reset();displayCrops();updateHome();alert("تم حفظ المحصول بنجاح");
 });
-
-localStorage.setItem("crops",JSON.stringify(crops));
-this.reset();
-displayCrops();
-alert("تم حفظ المحصول بنجاح");
-});
-
 function displayCrops(){
-let list=document.getElementById("cropList");
-list.innerHTML="";
-
-crops.forEach(function(c){
-list.innerHTML+=`
-<div class="item">
-المحصول: ${c.name}<br>
-المساحة: ${c.area} فدان<br>
-تاريخ الزراعة: ${c.date}<br>
-قطعة الأرض: ${c.land}
-</div>`;
-});
+ document.getElementById("cropList").innerHTML=records(crops).map(c=>
+ `<div class="item">المحصول: ${esc(c.name)}<br>المساحة: ${esc(c.area)} فدان<br>تاريخ الزراعة: ${esc(c.date)}<br>قطعة الأرض: ${esc(c.land)}</div>`).join("")||"لا توجد محاصيل مسجلة";
 }
 
-goHome();
+document.getElementById("accountForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const amount=Number(document.getElementById("accountAmount").value);
+ if(!Number.isFinite(amount)||amount<=0){alert("أدخل مبلغًا صحيحًا");return;}
+ accounts.push({id:makeId(),farmId:selectedFarm,type:document.getElementById("accountType").value,category:document.getElementById("accountCategory").value,amount:amount,date:document.getElementById("accountDate").value,notes:document.getElementById("accountNotes").value.trim()});
+ save();this.reset();displayAccounts();updateHome();alert("تم حفظ الحركة المالية");
+});
+function displayAccounts(){
+ const farm=currentFarm(),tx=records(accounts);
+ const inc=tx.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.amount),0);
+ const exp=tx.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount),0);
+ document.getElementById("accountFarmName").textContent=farm?farm.name:"";
+ document.getElementById("totalIncome").textContent=money(inc);
+ document.getElementById("totalExpense").textContent=money(exp);
+ document.getElementById("netProfit").textContent=money(inc-exp);
+ document.getElementById("accountList").innerHTML=tx.slice().reverse().map(x=>
+ `<div class="item"><strong class="${x.type==="income"?"income":"expense"}">${x.type==="income"?"إيراد":"مصروف"}: ${money(x.amount)} جنيه</strong><br>
+ البند: ${esc(x.category)}<br>التاريخ: ${esc(x.date)}<br>التفاصيل: ${esc(x.notes)}
+ <br><button class="danger" onclick="deleteAccount('${esc(x.id)}')">حذف الحركة</button></div>`).join("")||"لا توجد حركات مالية مسجلة لهذه المزرعة";
+}
+function deleteAccount(id){
+ if(!confirm("هل تريد حذف هذه الحركة المالية؟"))return;
+ accounts=accounts.filter(x=>x.id!==id);save();displayAccounts();updateHome();
+}
+initialize();
 </script>
-
 </body>
 </html>
