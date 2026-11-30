@@ -333,18 +333,47 @@ function displayAnimals(){
   ).join("")||'<div class="empty">لا توجد حيوانات مسجلة</div>';
 }
 function deleteAnimal(id){
-  const animal=animals.find(a=>a.id===id && a.farmId===selectedFarm);
-  if(!animal){alert("الحيوان غير موجود في المزرعة الحالية.");displayAnimals();return;}
-  if(!confirm("هل أنت متأكد من حذف الحيوان وسجلاته الصحية؟"))return;
-  const oldAnimals=animals,oldHealth=health;
-  animals=animals.filter(a=>!(a.id===id && a.farmId===selectedFarm));
-  health=health.filter(h=>!(h.animalId===id && h.farmId===selectedFarm));
-  if(!save()){
-    animals=oldAnimals;health=oldHealth;
+  const animal = animals.find(a =>
+    String(a.id) === String(id) &&
+    String(a.farmId) === String(selectedFarm)
+  );
+
+  if(!animal){
+    alert("لم يتم العثور على الحيوان. راجع بياناته.");
     displayAnimals();
-    alert("لم يتم الحذف لأن حفظ البيانات لم يكتمل. بيانات الحيوان ما زالت محفوظة.");
     return;
   }
+
+  if(!confirm("هل أنت متأكد من حذف الحيوان وسجلاته الصحية؟")) return;
+
+  const oldAnimals = animals;
+  const oldHealth = health;
+
+  animals = animals.filter(a =>
+    !(String(a.id) === String(id) &&
+      String(a.farmId) === String(selectedFarm))
+  );
+
+  health = health.filter(h =>
+    !(String(h.animalId) === String(id) &&
+      String(h.farmId) === String(selectedFarm))
+  );
+
+  if(!save()){
+    animals = oldAnimals;
+    health = oldHealth;
+    displayAnimals();
+    alert("لم يتم الحذف، والبيانات ما زالت محفوظة.");
+    return;
+  }
+
+  displayAnimals();
+  updateAnimalOptions();
+  displayHealth();
+  updateHome();
+
+  alert("تم حذف الحيوان وسجلاته الصحية بنجاح.");
+}
   displayAnimals();updateAnimalOptions();displayHealth();updateHome();
   alert("تم حذف الحيوان وسجلاته الصحية نهائيًا من هذه المزرعة.");
 }
