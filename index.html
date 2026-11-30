@@ -3,33 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#176b3a">
+<meta name="theme-color" content="#075329">
 <title>مزرعتي - محمد شاهين</title>
 <style>
-:root{--g:#176b3a;--g2:#21864d;--bg:#f2f5f2;--card:#fff;--tx:#202820;--muted:#68736b;--line:#dfe7e0;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Arial,Tahoma,sans-serif}
-header{background:linear-gradient(135deg,var(--g),#0e4c2b);color:#fff;padding:22px 15px;text-align:center}header h1{margin:0 0 7px;font-size:27px}header p{margin:0;opacity:.92}
-.wrap{max-width:1150px;margin:auto;padding:12px}nav{display:flex;gap:7px;overflow:auto;padding:9px 0;position:sticky;top:0;background:var(--bg);z-index:5}
-nav button,.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--g);padding:10px 13px;border-radius:10px;font-weight:bold}
-nav button.active,.tabs button.active{background:var(--g);color:#fff}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0;box-shadow:0 2px 8px #1020100a}
-h2{font-size:21px;margin:4px 0 14px;color:var(--g)}h3{margin:8px 0;color:var(--g)}
+:root{--g:#176b3a;--g2:#21864d;--dark:#0b4728;--bg:#edf4ed;--card:#fff;--tx:#202820;--muted:#68736b;--line:#dce8dd;--red:#b42318;--gold:#a66b12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Arial,Tahoma,sans-serif}
+header{background:linear-gradient(135deg,#075329,#21864d,#0b4728);color:#fff;padding:25px 15px;text-align:center;border-bottom:5px solid #d5a83c;box-shadow:0 4px 15px #123c2030}
+header h1{margin:0 0 7px;font-size:32px;text-shadow:2px 3px 4px #0005}
+header p{margin:5px 0;opacity:.96}
+.wrap{max-width:1150px;margin:auto;padding:12px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px 0}
+nav button{min-height:78px;padding:9px 5px;border:1px solid #d5e4d7;border-radius:15px;background:#fff;color:var(--g);font-weight:bold;box-shadow:0 3px 9px #153d2015}
+nav button:before{display:block;font-size:24px;margin-bottom:5px}
+nav button:nth-child(1):before{content:"🏡"}nav button:nth-child(2):before{content:"🌾"}nav button:nth-child(3):before{content:"🐄"}nav button:nth-child(4):before{content:"🌱"}nav button:nth-child(5):before{content:"💰"}nav button:nth-child(6):before{content:"💾"}
+nav button.active{background:linear-gradient(135deg,var(--g),var(--g2));color:white;border-color:var(--g)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 4px 14px #173b2010}
+h2{font-size:21px;margin:4px 0 14px;color:var(--g);border-right:4px solid var(--g2);padding-right:9px}
+h3{margin:8px 0;color:var(--g)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
 label{display:block;font-size:14px;font-weight:bold;margin:8px 0 5px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6cc;border-radius:9px;background:#fff;font:inherit;min-width:0}textarea{min-height:70px;resize:vertical}
-button{cursor:pointer;font:inherit}.btn{border:0;background:var(--g);color:#fff;padding:9px 13px;border-radius:9px;font-weight:bold;margin:5px 3px 2px 0}
-.btn.secondary{background:#e7f1e9;color:var(--g)}.btn.danger{background:var(--red);color:#fff}.btn.gold{background:#9a5b08;color:#fff}
-.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 10px}.actions{display:flex;gap:5px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;min-width:650px}th,td{padding:9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:#edf4ee;color:var(--g)}
-.tablewrap{overflow:auto}.muted{color:var(--muted);font-size:12px}.empty{padding:18px;text-align:center;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.stat{background:#edf5ee;border-radius:12px;padding:12px}.stat b{display:block;font-size:20px;color:var(--g);margin-top:6px}
-.hidden{display:none!important}.notice{background:#fff8e8;border:1px solid #f1d79d;padding:10px;border-radius:9px;font-size:13px}
-footer{text-align:center;color:var(--muted);padding:18px;font-size:12px}
-@media(max-width:600px){header h1{font-size:23px}.wrap{padding:8px}.panel{padding:11px}nav button{padding:9px 11px}}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9cd;border-radius:11px;background:#fff;font:inherit;min-width:0}
+textarea{min-height:70px;resize:vertical}
+button{cursor:pointer;font:inherit}
+.btn{border:0;background:var(--g);color:#fff;padding:10px 14px;border-radius:11px;font-weight:bold;margin:5px 3px 2px 0}
+.btn.secondary{background:#e7f1e9;color:var(--g)}.btn.danger{background:var(--red);color:#fff}.btn.gold{background:var(--gold);color:#fff}
+.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 10px}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--g);padding:10px 13px;border-radius:10px;font-weight:bold}
+.tabs button.active{background:var(--g);color:#fff}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:9px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:#edf4ee;color:var(--g)}
+.tablewrap{overflow:auto}.muted{color:var(--muted);font-size:12px}
+.empty{padding:18px;text-align:center;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.stat{background:linear-gradient(145deg,#fff,#e5f3e7);border:1px solid #d6e8d8;border-radius:14px;padding:13px}
+.stat b{display:block;font-size:19px;color:var(--g);margin-top:6px;overflow-wrap:anywhere}
+.hidden{display:none!important}
+.notice{background:#fff8e8;border:1px solid #f1d79d;padding:11px;border-radius:10px;font-size:13px}
+.hero{background:linear-gradient(135deg,#176b3a,#299451);color:white;text-align:center;padding:23px 12px;border:0;border-radius:18px}
+.hero h2{color:white;border:0;font-size:28px;margin:0 0 8px}
+.hero h3{color:#fff;font-size:21px}
+footer{text-align:center;background:#0e4c2b;color:white;padding:18px;font-size:12px;margin-top:20px}
+@media(max-width:600px){header h1{font-size:27px}.wrap{padding:8px}.panel{padding:11px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{min-height:73px}}
 </style>
 </head>
 <body>
-<header><h1>مزرعتي</h1><p>إدارة المزارع والمواشي والمحاصيل والحسابات</p><p style="margin-top:8px;font-weight:bold">إعداد: محمد شاهين</p></header>
+<header><h1>🌿 مزرعتي</h1><p>إدارة متكاملة للمزارع والمواشي والمحاصيل والحسابات</p><p style="margin-top:8px;font-weight:bold">إعداد: محمد شاهين</p></header>
 <div class="wrap">
 <nav id="nav">
 <button class="active" data-page="home">الرئيسية</button>
@@ -41,20 +61,18 @@ footer{text-align:center;color:var(--muted);padding:18px;font-size:12px}
 </nav>
 <main>
 <section id="home" class="page">
+<div class="panel hero"><h2>مزرعتي</h2><h3>محمد شاهين</h3><p>كل تفاصيل مزرعتك في مكان واحد</p><p>🌾 إدارة أسهل .. وإنتاج أفضل 🌾</p></div>
 <div class="panel"><h2>ملخص مزرعتك</h2><div class="stats" id="homeStats"></div><div class="notice" style="margin-top:12px">تُحفظ البيانات تلقائيًا على هذا الجهاز والمتصفح. احتفظ بنسخة احتياطية بانتظام.</div></div>
 <div class="panel"><h3>آخر الحركات المالية</h3><div id="recent"></div></div>
 </section>
-
 <section id="farms" class="page hidden">
 <div class="panel"><h2>إدارة المزارع</h2><form id="farmForm"><input type="hidden" id="farmId"><div class="grid">
 <div><label>اسم المزرعة *</label><input id="farmName" required></div><div><label>الموقع</label><input id="farmLocation"></div><div><label>المساحة (فدان)</label><input id="farmArea" type="number" min="0" step=".01"></div><div><label>ملاحظات</label><input id="farmNotes"></div></div><button class="btn">حفظ المزرعة</button><button class="btn secondary" type="button" onclick="resetFarm()">تفريغ الحقول</button></form></div>
 <div class="panel"><h3>المزارع المسجلة</h3><div id="farmList"></div></div>
 </section>
-
 <section id="livestock" class="page hidden">
 <div class="panel"><h2>إدارة المواشي</h2><div class="tabs" id="livestockTabs">
-<button class="active" data-sub="animalsSub">الحيوانات</button><button data-sub="healthSub">الملف الصحي</button><button data-sub="financeSub">مصروفات وإيرادات المواشي</button><button data-sub="workersSub">العمال والرواتب</button>
-</div>
+<button class="active" data-sub="animalsSub">الحيوانات</button><button data-sub="healthSub">الملف الصحي</button><button data-sub="financeSub">مصروفات وإيرادات المواشي</button><button data-sub="workersSub">العمال والرواتب</button></div>
 <div id="animalsSub" class="subpage">
 <h3>إضافة / تعديل حيوان</h3><form id="animalForm"><input type="hidden" id="animalId"><div class="grid">
 <div><label>المزرعة *</label><select id="animalFarm" required></select></div><div><label>اسم / رقم الحيوان *</label><input id="animalName" required></div>
@@ -64,52 +82,33 @@ footer{text-align:center;color:var(--muted);padding:18px;font-size:12px}
 <label>ملاحظات</label><textarea id="animalNotes"></textarea><button class="btn">حفظ الحيوان</button><button class="btn secondary" type="button" onclick="resetAnimal()">تفريغ الحقول</button></form>
 <h3>الحيوانات المسجلة</h3><div class="grid"><div><label>تصفية حسب المزرعة</label><select id="animalFilter" onchange="renderAnimals()"></select></div><div><label>بحث</label><input id="animalSearch" oninput="renderAnimals()"></div></div><div id="animalList"></div>
 </div>
-
-<div id="healthSub" class="subpage hidden">
-<h3>السجل الصحي والعلاجي</h3><form id="healthForm"><input type="hidden" id="healthId"><div class="grid">
+<div id="healthSub" class="subpage hidden"><h3>السجل الصحي والعلاجي</h3><form id="healthForm"><input type="hidden" id="healthId"><div class="grid">
 <div><label>الحيوان *</label><select id="healthAnimal" required></select></div><div><label>نوع السجل</label><select id="healthKind"><option>كشف بيطري</option><option>تحصين / تطعيم</option><option>دواء / علاج</option><option>متابعة</option></select></div>
 <div><label>التاريخ *</label><input id="healthDate" type="date" required></div><div><label>الطبيب البيطري</label><input id="healthVet"></div><div><label>الدواء / التحصين</label><input id="healthMedicine"></div><div><label>تكلفة العلاج (جنيه)</label><input id="healthCost" type="number" min="0" step=".01"></div></div>
-<label>التشخيص والتفاصيل</label><textarea id="healthDetails"></textarea><button class="btn">حفظ السجل الصحي</button><button class="btn secondary" type="button" onclick="resetHealth()">تفريغ الحقول</button></form><div id="healthList"></div>
-</div>
-
-<div id="financeSub" class="subpage hidden">
-<h3>حسابات نشاط المواشي</h3><p class="muted">أي حركة هنا تُسجل على نشاط المواشي وتظهر تلقائيًا في الحسابات العامة.</p>
-<div id="livestockFinanceForm"></div><div class="stats" id="livestockStats"></div><div id="livestockTransactions"></div>
-</div>
-
-<div id="workersSub" class="subpage hidden">
-<h3>العمال والرواتب والسلف</h3><p class="muted">سجّل راتب العامل أو السلفة أو المكافأة كبند مالي تابع للمواشي.</p>
-<div id="workerForm"></div><div id="workerTransactions"></div>
-</div>
-</div>
-</section>
-
+<label>التشخيص والتفاصيل</label><textarea id="healthDetails"></textarea><button class="btn">حفظ السجل الصحي</button><button class="btn secondary" type="button" onclick="resetHealth()">تفريغ الحقول</button></form><div id="healthList"></div></div>
+<div id="financeSub" class="subpage hidden"><h3>حسابات نشاط المواشي</h3><p class="muted">الحركات هنا تظهر تلقائيًا في الحسابات العامة.</p><div id="livestockFinanceForm"></div><div class="stats" id="livestockStats"></div><div id="livestockTransactions"></div></div>
+<div id="workersSub" class="subpage hidden"><h3>العمال والرواتب والسلف</h3><p class="muted">سجّل راتب العامل أو السلفة أو المكافأة كبند مالي تابع للمواشي.</p><div id="workerForm"></div><div id="workerTransactions"></div></div>
+</div></section>
 <section id="crops" class="page hidden">
 <div class="panel"><h2>إدارة المحاصيل</h2><form id="cropForm"><input type="hidden" id="cropId"><div class="grid">
 <div><label>المزرعة *</label><select id="cropFarm" required></select></div><div><label>اسم المحصول *</label><input id="cropName" required></div><div><label>قطعة الأرض</label><input id="cropPlot"></div>
 <div><label>المساحة (فدان)</label><input id="cropArea" type="number" min="0" step=".01"></div><div><label>المساحة (قيراط)</label><input id="cropQirat" type="number" min="0" step=".01"></div><div><label>تاريخ الزراعة</label><input id="cropDate" type="date"></div><div><label>الحصاد المتوقع</label><input id="cropHarvest" type="date"></div></div>
 <label>ملاحظات</label><textarea id="cropNotes"></textarea><button class="btn">حفظ المحصول</button><button class="btn secondary" type="button" onclick="resetCrop()">تفريغ الحقول</button></form></div>
-<div class="panel"><h3>مصروفات وإيرادات المحاصيل</h3><p class="muted">سجّل الأسمدة والبذور والمبيدات والري والعمالة ومبيعات المحصول من هنا.</p><div id="cropFinanceForm"></div><div class="stats" id="cropStats"></div><div id="cropTransactions"></div></div>
+<div class="panel"><h3>مصروفات وإيرادات المحاصيل</h3><p class="muted">سجّل الأسمدة والبذور والمبيدات والري والعمالة ومبيعات المحصول.</p><div id="cropFinanceForm"></div><div class="stats" id="cropStats"></div><div id="cropTransactions"></div></div>
 <div class="panel"><h3>المحاصيل المسجلة</h3><div id="cropList"></div></div>
 </section>
-
-<section id="accounts" class="page hidden">
-<div class="panel"><h2>الحسابات العامة لكل الأنشطة</h2><p class="muted">هذا التقرير يجمع حركات المواشي والمحاصيل والمصروفات العامة تلقائيًا. لا تسجل الحركة مرتين.</p>
+<section id="accounts" class="page hidden"><div class="panel"><h2>الحسابات العامة لكل الأنشطة</h2><p class="muted">يجمع هذا التقرير حركات المواشي والمحاصيل والمصروفات العامة تلقائيًا.</p>
 <div class="grid"><div><label>تصفية النشاط</label><select id="accountActivity" onchange="renderAccounts()"><option value="">كل الأنشطة</option><option value="مواشي">المواشي</option><option value="محاصيل">المحاصيل</option><option value="عام">مصروفات عامة</option></select></div>
 <div><label>المزرعة</label><select id="accountFilter" onchange="renderAccounts()"></select></div><div><label>الفترة</label><select id="accountPeriod" onchange="renderAccounts()"><option value="all">كل الفترات</option><option value="day">اليوم</option><option value="month">الشهر الحالي</option><option value="year">السنة الحالية</option></select></div></div>
-<div class="stats" id="accountStats"></div><div id="accountList"></div></div>
-</section>
-
-<section id="backup" class="page hidden">
-<div class="panel"><h2>النسخ الاحتياطي واستعادة البيانات</h2><p>احفظ نسخة من كل بيانات البرنامج في ملف JSON لاستعادتها لاحقًا.</p><button class="btn" onclick="exportData()">تنزيل نسخة احتياطية</button><label>استعادة نسخة محفوظة</label><input type="file" id="importFile" accept=".json,application/json"><button class="btn gold" onclick="importData()">استعادة البيانات</button><p class="muted">الاستعادة تستبدل البيانات الحالية بمحتوى النسخة الاحتياطية.</p></div>
-</section>
+<div class="stats" id="accountStats"></div><div id="accountList"></div></div></section>
+<section id="backup" class="page hidden"><div class="panel"><h2>النسخ الاحتياطي واستعادة البيانات</h2><p>احفظ نسخة من كل بيانات البرنامج في ملف JSON لاستعادتها لاحقًا.</p><button class="btn" onclick="exportData()">تنزيل نسخة احتياطية</button><label>استعادة نسخة محفوظة</label><input type="file" id="importFile" accept=".json,application/json"><button class="btn gold" onclick="importData()">استعادة البيانات</button><p class="muted">الاستعادة تستبدل البيانات الحالية بمحتوى النسخة الاحتياطية.</p></div></section>
 </main><footer>مزرعتي - محمد شاهين | نسخة محلية تحفظ البيانات على الجهاز</footer>
 </div>
 <script>
 const KEY='mazraty_data_v3';
 const emptyData=()=>({farms:[],animals:[],health:[],crops:[],accounts:[]});
 let db=load();
-function load(){try{let d=JSON.parse(localStorage.getItem(KEY)||'{}');let x=Object.assign(emptyData(),d);x.farms=Array.isArray(x.farms)?x.farms:[];x.animals=Array.isArray(x.animals)?x.animals:[];x.health=Array.isArray(x.health)?x.health:[];x.crops=Array.isArray(x.crops)?x.crops:[];x.accounts=Array.isArray(x.accounts)?x.accounts:[];x.accounts.forEach(a=>{if(!a.activity)a.activity='عام'});return x}catch(e){return emptyData()}}
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY)||'{}');let x=Object.assign(emptyData(),d);['farms','animals','health','crops','accounts'].forEach(k=>x[k]=Array.isArray(x[k])?x[k]:[]);x.accounts.forEach(a=>{if(!a.activity)a.activity='عام'});return x}catch(e){return emptyData()}}
 function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function el(x){return document.getElementById(x)}
@@ -123,41 +122,41 @@ function fillSelect(id,items,first='اختر'){let s=el(id),old=s.value;s.innerH
 function setSelects(){let fs=db.farms.map(f=>({id:f.id,label:f.name}));['animalFarm','cropFarm'].forEach(x=>fillSelect(x,fs,'اختر المزرعة'));['animalFilter','accountFilter'].forEach(x=>fillSelect(x,fs,'كل المزارع'));fillSelect('healthAnimal',db.animals.map(a=>({id:a.id,label:a.name+' — '+farmName(a.farmId)})),'اختر الحيوان')}
 function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==p));document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p))}
 el('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)page(b.dataset.page)});
-el('livestockTabs').addEventListener('click',e=>{let b=e.target.closest('button[data-sub]');if(!b)return;document.querySelectorAll('.subpage').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.sub));document.querySelectorAll('#livestockTabs button').forEach(x=>x.classList.toggle('active',x===b))});
+el('livestockTabs').addEventListener('click',e=>{let b=e.target.closest('button[data-sub]');if(!b)return;showSub(b.dataset.sub)});
+function showSub(s){document.querySelectorAll('.subpage').forEach(x=>x.classList.toggle('hidden',x.id!==s));document.querySelectorAll('#livestockTabs button').forEach(x=>x.classList.toggle('active',x.dataset.sub===s))}
 function renderAll(){setSelects();renderHome();renderFarms();renderAnimals();renderHealth();renderCrops();renderAccounts();renderActivityPanels()}
-function renderHome(){let inc=sum(db.accounts.filter(a=>a.type==='income')),out=sum(db.accounts.filter(a=>a.type==='expense'));el('homeStats').innerHTML=[['المزارع',db.farms.length],['الحيوانات',db.animals.length],['المحاصيل',db.crops.length],['إجمالي الإيرادات',money(inc)],['إجمالي المصروفات',money(out)],['صافي المشروع',money(inc-out)]].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');let rows=[...db.accounts].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);el('recent').innerHTML=rows.length?table(['التاريخ','النشاط','المزرعة','الحركة','البند','المبلغ'],rows.map(a=>[a.date,a.activity||'عام',farmName(a.farmId),a.type==='income'?'إيراد':'مصروف',a.category,money(a.amount)])):'<div class="empty">لا توجد حركات مالية حتى الآن</div>'}
-function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 function sum(a){return a.reduce((s,x)=>s+(Number(x.amount)||0),0)}
-function renderFarms(){el('farmList').innerHTML=db.farms.length?`<div class="tablewrap"><table><tr><th>المزرعة</th><th>الموقع</th><th>المساحة</th><th>الإجراءات</th></tr>${db.farms.map(f=>`<tr><td>${esc(f.name)}</td><td>${esc(f.location)}</td><td>${esc(f.area||'—')}</td><td><button class="btn secondary" onclick="editFarm('${f.id}')">تعديل</button><button class="btn danger" onclick="deleteFarm('${f.id}')">حذف</button></td></tr>`).join('')}</table></div>`:'<div class="empty">لم تتم إضافة مزارع بعد</div>'}
+function table(headers,rows){return `<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function renderHome(){let inc=sum(db.accounts.filter(a=>a.type==='income')),out=sum(db.accounts.filter(a=>a.type==='expense'));el('homeStats').innerHTML=[['المزارع',db.farms.length],['الحيوانات',db.animals.length],['المحاصيل',db.crops.length],['إجمالي الإيرادات',money(inc)],['إجمالي المصروفات',money(out)],['صافي المشروع',money(inc-out)]].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');let rows=[...db.accounts].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);el('recent').innerHTML=rows.length?table(['التاريخ','النشاط','المزرعة','الحركة','البند','المبلغ'],rows.map(a=>[esc(a.date),esc(a.activity||'عام'),esc(farmName(a.farmId)),a.type==='income'?'إيراد':'مصروف',esc(a.category),money(a.amount)])):'<div class="empty">لا توجد حركات مالية حتى الآن</div>'}
+function renderFarms(){el('farmList').innerHTML=db.farms.length?table(['المزرعة','الموقع','المساحة','الإجراءات'],db.farms.map(f=>[esc(f.name),esc(f.location),esc(f.area||'—'),`<button class="btn secondary" onclick="editFarm('${f.id}')">تعديل</button><button class="btn danger" onclick="deleteFarm('${f.id}')">حذف</button>`])):'<div class="empty">لم تتم إضافة مزارع بعد</div>'}
 function resetFarm(){el('farmForm').reset();set('farmId','')}
 el('farmForm').onsubmit=e=>{e.preventDefault();let x={id:val('farmId')||id(),name:val('farmName').trim(),location:val('farmLocation'),area:val('farmArea'),notes:val('farmNotes')};let i=db.farms.findIndex(a=>a.id===x.id);if(i<0)db.farms.push(x);else db.farms[i]=x;resetFarm();save()}
 function editFarm(i){let f=db.farms.find(x=>x.id===i);if(!f)return;set('farmId',f.id);set('farmName',f.name);set('farmLocation',f.location);set('farmArea',f.area);set('farmNotes',f.notes);page('farms')}
-function deleteFarm(i){let f=db.farms.find(x=>x.id===i);if(!f||!confirm(`حذف المزرعة "${f.name}"؟ سيؤدي ذلك لحذف الحيوانات والمحاصيل والسجلات والحركات المرتبطة بها.`))return;let aids=db.animals.filter(a=>a.farmId===i).map(a=>a.id);db.farms=db.farms.filter(x=>x.id!==i);db.animals=db.animals.filter(x=>x.farmId!==i);db.health=db.health.filter(x=>!aids.includes(x.animalId));db.crops=db.crops.filter(x=>x.farmId!==i);db.accounts=db.accounts.filter(x=>x.farmId!==i);save()}
+function deleteFarm(i){let f=db.farms.find(x=>x.id===i);if(!f||!confirm(`حذف المزرعة "${f.name}"؟ سيتم حذف الحيوانات والمحاصيل والسجلات والحركات المرتبطة بها.`))return;let aids=db.animals.filter(a=>a.farmId===i).map(a=>a.id);db.farms=db.farms.filter(x=>x.id!==i);db.animals=db.animals.filter(x=>x.farmId!==i);db.health=db.health.filter(x=>!aids.includes(x.animalId));db.crops=db.crops.filter(x=>x.farmId!==i);db.accounts=db.accounts.filter(x=>x.farmId!==i);save()}
 function resetAnimal(){el('animalForm').reset();set('animalId','')}
 el('animalForm').onsubmit=e=>{e.preventDefault();let x={id:val('animalId')||id(),farmId:val('animalFarm'),name:val('animalName').trim(),type:val('animalType'),breed:val('animalBreed'),sex:val('animalSex'),date:val('animalDate'),weight:val('animalWeight'),price:val('animalPrice'),notes:val('animalNotes')};let i=db.animals.findIndex(a=>a.id===x.id);if(i<0)db.animals.push(x);else db.animals[i]=x;resetAnimal();save()}
-function renderAnimals(){let q=(val('animalSearch')||'').toLowerCase(),fid=val('animalFilter');let a=db.animals.filter(x=>(!fid||x.farmId===fid)&&(`${x.name} ${x.type} ${x.breed}`.toLowerCase().includes(q)));el('animalList').innerHTML=a.length?`<div class="tablewrap"><table><tr><th>الحيوان</th><th>المزرعة</th><th>النوع</th><th>الوزن</th><th>الإجراءات</th></tr>${a.map(x=>`<tr><td>${esc(x.name)}<div class="muted">${esc(x.sex)} ${esc(x.date)}</div></td><td>${esc(farmName(x.farmId))}</td><td>${esc(x.type)} ${esc(x.breed)}</td><td>${esc(x.weight||'—')} كجم</td><td><button class="btn secondary" onclick="editAnimal('${x.id}')">تعديل</button><button class="btn danger" onclick="deleteAnimal('${x.id}')">حذف</button></td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد حيوانات مطابقة</div>'}
+function renderAnimals(){let q=(val('animalSearch')||'').toLowerCase(),fid=val('animalFilter');let a=db.animals.filter(x=>(!fid||x.farmId===fid)&&(`${x.name} ${x.type} ${x.breed}`.toLowerCase().includes(q)));el('animalList').innerHTML=a.length?table(['الحيوان','المزرعة','النوع','الوزن','الإجراءات'],a.map(x=>[`${esc(x.name)}<div class="muted">${esc(x.sex)} ${esc(x.date)}</div>`,esc(farmName(x.farmId)),esc(x.type+' '+(x.breed||'')),esc(x.weight||'—')+' كجم',`<button class="btn secondary" onclick="editAnimal('${x.id}')">تعديل</button><button class="btn danger" onclick="deleteAnimal('${x.id}')">حذف</button>`])):'<div class="empty">لا توجد حيوانات مطابقة</div>'}
 function editAnimal(i){let a=db.animals.find(x=>x.id===i);if(!a)return;for(let [k,v] of Object.entries({animalId:a.id,animalFarm:a.farmId,animalName:a.name,animalType:a.type,animalBreed:a.breed,animalSex:a.sex,animalDate:a.date,animalWeight:a.weight,animalPrice:a.price,animalNotes:a.notes}))set(k,v);page('livestock');showSub('animalsSub')}
-function deleteAnimal(i){let a=db.animals.find(x=>x.id===i);if(!a||!confirm(`حذف الحيوان "${a.name}"؟ سيتم حذف سجلاته الصحية.`))return;db.animals=db.animals.filter(x=>x.id!==i);db.health=db.health.filter(x=>x.animalId!==i);save()}
-function showSub(s){document.querySelectorAll('.subpage').forEach(x=>x.classList.toggle('hidden',x.id!==s));document.querySelectorAll('#livestockTabs button').forEach(x=>x.classList.toggle('active',x.dataset.sub===s))}
+function deleteAnimal(i){let a=db.animals.find(x=>x.id===i);if(!a||!confirm(`حذف الحيوان "${a.name}"؟ سيتم حذف سجلاته الصحية.`))return;db.animals=db.animals.filter(x=>x.id!==i);db.health=db.health.filter(x=>x.animalId!==i);db.accounts=db.accounts.filter(x=>x.sourceHealthId?db.health.some(h=>h.id===x.sourceHealthId):true);save()}
 function resetHealth(){el('healthForm').reset();set('healthId','')}
-el('healthForm').onsubmit=e=>{e.preventDefault();let x={id:val('healthId')||id(),animalId:val('healthAnimal'),kind:val('healthKind'),date:val('healthDate'),vet:val('healthVet'),medicine:val('healthMedicine'),cost:Number(val('healthCost')||0),details:val('healthDetails')};let i=db.health.findIndex(a=>a.id===x.id);if(i<0)db.health.push(x);else db.health[i]=x;if(x.cost>0){db.accounts.push({id:id(),farmId:db.animals.find(a=>a.id===x.animalId)?.farmId||'',activity:'مواشي',type:'expense',category:'الأدوية والعلاج',amount:x.cost,date:x.date,note:'تكلفة سجل صحي: '+x.medicine,sourceHealthId:x.id})}resetHealth();save()}
-function renderHealth(){let a=[...db.health].sort((x,y)=>(y.date||'').localeCompare(x.date||''));el('healthList').innerHTML=a.length?`<h3>السجلات المسجلة</h3><div class="tablewrap"><table><tr><th>التاريخ</th><th>الحيوان</th><th>نوع السجل</th><th>الدواء والتفاصيل</th><th>التكلفة</th><th>الإجراءات</th></tr>${a.map(h=>`<tr><td>${esc(h.date)}</td><td>${esc(animalName(h.animalId))}</td><td>${esc(h.kind)}</td><td>${esc(h.medicine)}<div class="muted">${esc(h.details)} ${esc(h.vet)}</div></td><td>${money(h.cost)}</td><td><button class="btn danger" onclick="deleteHealth('${h.id}')">حذف</button></td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد سجلات صحية</div>'}
+el('healthForm').onsubmit=e=>{e.preventDefault();let x={id:val('healthId')||id(),animalId:val('healthAnimal'),kind:val('healthKind'),date:val('healthDate'),vet:val('healthVet'),medicine:val('healthMedicine'),cost:Number(val('healthCost')||0),details:val('healthDetails')};let i=db.health.findIndex(a=>a.id===x.id);if(i<0)db.health.push(x);else db.health[i]=x;if(x.cost>0)db.accounts.push({id:id(),farmId:db.animals.find(a=>a.id===x.animalId)?.farmId||'',activity:'مواشي',type:'expense',category:'الأدوية والعلاج',amount:x.cost,date:x.date,note:'تكلفة سجل صحي: '+x.medicine,sourceHealthId:x.id});resetHealth();save()}
+function renderHealth(){let a=[...db.health].sort((x,y)=>(y.date||'').localeCompare(x.date||''));el('healthList').innerHTML=a.length?'<h3>السجلات المسجلة</h3>'+table(['التاريخ','الحيوان','نوع السجل','الدواء والتفاصيل','التكلفة','الإجراءات'],a.map(h=>[esc(h.date),esc(animalName(h.animalId)),esc(h.kind),esc(h.medicine)+'<div class="muted">'+esc(h.details)+' '+esc(h.vet)+'</div>',money(h.cost),`<button class="btn danger" onclick="deleteHealth('${h.id}')">حذف</button>`])):'<div class="empty">لا توجد سجلات صحية</div>'}
 function deleteHealth(i){if(!confirm('حذف السجل الصحي؟'))return;db.health=db.health.filter(x=>x.id!==i);db.accounts=db.accounts.filter(x=>x.sourceHealthId!==i);save()}
 function resetCrop(){el('cropForm').reset();set('cropId','')}
 el('cropForm').onsubmit=e=>{e.preventDefault();let x={id:val('cropId')||id(),farmId:val('cropFarm'),name:val('cropName').trim(),plot:val('cropPlot'),area:val('cropArea'),qirat:val('cropQirat'),date:val('cropDate'),harvest:val('cropHarvest'),notes:val('cropNotes')};let i=db.crops.findIndex(a=>a.id===x.id);if(i<0)db.crops.push(x);else db.crops[i]=x;resetCrop();save()}
-function renderCrops(){el('cropList').innerHTML=db.crops.length?`<div class="tablewrap"><table><tr><th>المحصول</th><th>المزرعة / القطعة</th><th>المساحة</th><th>الزراعة</th><th>الإجراءات</th></tr>${db.crops.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(farmName(c.farmId))}<div class="muted">${esc(c.plot)}</div></td><td>${esc(c.area||0)} فدان - ${esc(c.qirat||0)} قيراط</td><td>${esc(c.date||'—')}</td><td><button class="btn secondary" onclick="editCrop('${c.id}')">تعديل</button><button class="btn danger" onclick="deleteCrop('${c.id}')">حذف</button></td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد محاصيل مسجلة</div>'}
+function renderCrops(){el('cropList').innerHTML=db.crops.length?table(['المحصول','المزرعة / القطعة','المساحة','الزراعة','الإجراءات'],db.crops.map(c=>[esc(c.name),esc(farmName(c.farmId))+'<div class="muted">'+esc(c.plot)+'</div>',esc(c.area||0)+' فدان - '+esc(c.qirat||0)+' قيراط',esc(c.date||'—'),`<button class="btn secondary" onclick="editCrop('${c.id}')">تعديل</button><button class="btn danger" onclick="deleteCrop('${c.id}')">حذف</button>`])):'<div class="empty">لا توجد محاصيل مسجلة</div>'}
 function editCrop(i){let c=db.crops.find(x=>x.id===i);if(!c)return;for(let [k,v] of Object.entries({cropId:c.id,cropFarm:c.farmId,cropName:c.name,cropPlot:c.plot,cropArea:c.area,cropQirat:c.qirat,cropDate:c.date,cropHarvest:c.harvest,cropNotes:c.notes}))set(k,v);page('crops')}
 function deleteCrop(i){if(!confirm('حذف المحصول؟'))return;db.crops=db.crops.filter(x=>x.id!==i);save()}
 const categories={مواشي:{income:['مبيعات المواشي','بيع الألبان','إيرادات أخرى'],expense:['شراء حيوانات','الأعلاف','الأدوية والعلاج','التحصينات والكشف البيطري','رواتب العمال','سلف العمال','مكافآت العمال','الكهرباء','المياه','صيانة وتجهيزات','نقل ومواصلات','مستلزمات','مصروفات أخرى']},محاصيل:{income:['مبيعات المحاصيل','إيرادات أخرى'],expense:['البذور والتقاوي','الأسمدة','المبيدات','الري والمياه','الكهرباء','العمالة','معدات وصيانة','الحصاد والنقل','مصروفات أخرى']},عام:{income:['إيرادات عامة'],expense:['إيجار','صيانة عامة','مصاريف إدارية','كهرباء ومياه عامة','مصروفات أخرى']}};
-function financeForm(target,activity,worker=false){let cats=categories[activity];el(target).innerHTML=`<form id="${target}Form"><div class="grid"><div><label>المزرعة *</label><select name="farm" required>${db.farms.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('')}</select></div><div><label>نوع الحركة</label><select name="type"><option value="expense">مصروف</option><option value="income">إيراد</option></select></div><div><label>البند</label><select name="category">${cats.expense.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>${worker?'اسم العامل':'المبلغ بالجنيه'}${worker?'':' *'}</label><input name="${worker?'worker':'amount'}" ${worker?'':'type="number" min="0.01" step="0.01" required'} placeholder="${worker?'اسم العامل':''}"></div>${worker?'<div><label>المبلغ بالجنيه *</label><input name="amount" type="number" min=".01" step=".01" required></div>':''}<div><label>التاريخ *</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div><div><label>البيان / ملاحظات</label><input name="note"></div></div><button class="btn">حفظ الحركة</button></form>`;
+function financeForm(target,activity,worker=false){let cats=categories[activity];el(target).innerHTML=`<form id="${target}Form"><div class="grid"><div><label>المزرعة *</label><select name="farm" required><option value="">اختر المزرعة</option>${db.farms.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('')}</select></div><div><label>نوع الحركة</label><select name="type"><option value="expense">مصروف</option><option value="income">إيراد</option></select></div><div><label>البند</label><select name="category">${cats.expense.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>${worker?'اسم العامل':'المبلغ بالجنيه'}</label><input name="${worker?'worker':'amount'}" ${worker?'':'type="number" min="0.01" step="0.01 required"'}></div>${worker?'<div><label>المبلغ بالجنيه *</label><input name="amount" type="number" min=".01" step=".01" required></div>':''}<div><label>التاريخ *</label><input name="date" type="date" required value="${new Date().toISOString().slice(0,10)}"></div><div><label>البيان / ملاحظات</label><input name="note"></div></div><button class="btn">حفظ الحركة</button></form>`;
 let form=el(target+'Form');form.elements.type.onchange=()=>{let t=form.elements.type.value;form.elements.category.innerHTML=cats[t].map(c=>`<option>${c}</option>`).join('')};
-form.onsubmit=e=>{e.preventDefault();let f=new FormData(form);db.accounts.push({id:id(),farmId:f.get('farm'),activity,type:f.get('type'),category:f.get('category'),amount:Number(f.get('amount')),date:f.get('date'),note:(worker?'العامل: '+f.get('worker')+' - ':'')+(f.get('note')||'')});form.reset();renderAll();alert('تم حفظ الحركة المالية بنجاح')}}
+form.onsubmit=e=>{e.preventDefault();let f=new FormData(form);db.accounts.push({id:id(),farmId:f.get('farm'),activity,type:f.get('type'),category:f.get('category'),amount:Number(f.get('amount')),date:f.get('date'),note:(worker?'العامل: '+f.get('worker')+' - ':'')+(f.get('note')||'')});renderAll();alert('تم حفظ الحركة المالية بنجاح')}}
 function renderActivityPanels(){financeForm('livestockFinanceForm','مواشي');financeForm('workerForm','مواشي',true);financeForm('cropFinanceForm','محاصيل');renderActivityTable('مواشي','livestockStats','livestockTransactions');renderActivityTable('مواشي',null,'workerTransactions',true);renderActivityTable('محاصيل','cropStats','cropTransactions')}
 function renderActivityTable(activity,statsId,listId,workers=false){let a=db.accounts.filter(x=>x.activity===activity&&(!workers||/العامل:/.test(x.note||''))).sort((x,y)=>(y.date||'').localeCompare(x.date||''));if(statsId){let inc=sum(a.filter(x=>x.type==='income')),out=sum(a.filter(x=>x.type==='expense'));el(statsId).innerHTML=[['الإيرادات',money(inc)],['المصروفات',money(out)],['الصافي',money(inc-out)]].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('')}el(listId).innerHTML=a.length?table(['التاريخ','المزرعة','الحركة','البند','المبلغ','البيان','إجراء'],a.map(x=>[esc(x.date),esc(farmName(x.farmId)),x.type==='income'?'إيراد':'مصروف',esc(x.category),money(x.amount),esc(x.note),`<button class="btn danger" onclick="deleteAccount('${x.id}')">حذف</button>`])):'<div class="empty">لا توجد حركات مسجلة</div>'}
-function renderAccounts(){let fid=val('accountFilter'),act=val('accountActivity'),period=val('accountPeriod'),now=new Date(),today=now.toISOString().slice(0,10),ym=today.slice(0,7),yr=today.slice(0,4);let a=db.accounts.filter(x=>(!fid||x.farmId===fid)&&(!act||(x.activity||'عام')===act)&&(period==='all'||(period==='day'&&x.date===today)||(period==='month'&&(x.date||'').startsWith(ym))||(period==='year'&&(x.date||'').startsWith(yr))));let inc=sum(a.filter(x=>x.type==='income')),out=sum(a.filter(x=>x.type==='expense'));el('accountStats').innerHTML=[['الإيرادات',money(inc)],['المصروفات',money(out)],['صافي الفترة',money(inc-out)]].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');a.sort((x,y)=>(y.date||'').localeCompare(x.date||''));el('accountList').innerHTML=a.length?`<div class="tablewrap"><table><tr><th>التاريخ</th><th>النشاط</th><th>المزرعة</th><th>الحركة</th><th>البند</th><th>المبلغ</th><th>البيان</th><th>إجراء</th></tr>${a.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.activity||'عام')}</td><td>${esc(farmName(x.farmId))}</td><td>${x.type==='income'?'إيراد':'مصروف'}</td><td>${esc(x.category)}</td><td>${money(x.amount)}</td><td>${esc(x.note)}</td><td><button class="btn danger" onclick="deleteAccount('${x.id}')">حذف</button></td></tr>`).join('')}</table></div>`:'<div class="empty">لا توجد حركات في الفترة المحددة</div>'}
+function renderAccounts(){let fid=val('accountFilter'),act=val('accountActivity'),period=val('accountPeriod'),now=new Date(),today=now.toISOString().slice(0,10),ym=today.slice(0,7),yr=today.slice(0,4);let a=db.accounts.filter(x=>(!fid||x.farmId===fid)&&(!act||(x.activity||'عام')===act)&&(period==='all'||(period==='day'&&x.date===today)||(period==='month'&&(x.date||'').startsWith(ym))||(period==='year'&&(x.date||'').startsWith(yr))));let inc=sum(a.filter(x=>x.type==='income')),out=sum(a.filter(x=>x.type==='expense'));el('accountStats').innerHTML=[['الإيرادات',money(inc)],['المصروفات',money(out)],['صافي الفترة',money(inc-out)]].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');a.sort((x,y)=>(y.date||'').localeCompare(x.date||''));el('accountList').innerHTML=a.length?table(['التاريخ','النشاط','المزرعة','الحركة','البند','المبلغ','البيان','إجراء'],a.map(x=>[esc(x.date),esc(x.activity||'عام'),esc(farmName(x.farmId)),x.type==='income'?'إيراد':'مصروف',esc(x.category),money(x.amount),esc(x.note),`<button class="btn danger" onclick="deleteAccount('${x.id}')">حذف</button>`])):'<div class="empty">لا توجد حركات في الفترة المحددة</div>'}
 function deleteAccount(i){if(!confirm('حذف هذه الحركة المالية؟'))return;db.accounts=db.accounts.filter(x=>x.id!==i);save()}
 function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='mazraty-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function importData(){let f=el('importFile').files[0];if(!f){alert('اختر ملف النسخة الاحتياطية أولًا');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||!Array.isArray(d.farms)||!Array.isArray(d.animals))throw Error();if(!confirm('سيتم استبدال البيانات الحالية. هل تريد المتابعة؟'))return;db=Object.assign(emptyData(),d);db.accounts.forEach(a=>{if(!a.activity)a.activity='عام'});save();alert('تمت استعادة البيانات بنجاح')}catch(e){alert('الملف غير صالح أو ليس نسخة من مزرعتي')}};r.readAsText(f)}
+function importData(){let f=el('importFile').files[0];if(!f){alert('اختر ملف النسخة الاحتياطية أولًا');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||!Array.isArray(d.farms)||!Array.isArray(d.animals))throw Error();if(!confirm('سيتم استبدال البيانات الحالية. هل تريد المتابعة؟'))return;db=Object.assign(emptyData(),d);['farms','animals','health','crops','accounts'].forEach(k=>db[k]=Array.isArray(db[k])?db[k]:[]);db.accounts.forEach(a=>{if(!a.activity)a.activity='عام'});save();alert('تمت استعادة البيانات بنجاح')}catch(e){alert('الملف غير صالح أو ليس نسخة من مزرعتي')}};r.readAsText(f)}
 renderAll();
 </script>
 </body></html>
