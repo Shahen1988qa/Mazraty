@@ -128,6 +128,31 @@ button:focus,input:focus,select:focus,textarea:focus{outline:2px solid #8dbb9c;o
     <div class="stat">صافي الربح أو الخسارة: <strong id="netProfit">0</strong> جنيه</div>
   </div>
   <div class="card">
+    <h3>📊 تصفية التقرير</h3>
+    <label for="accountPeriod">الفترة</label>
+    <select id="accountPeriod" onchange="updateAccountPeriod()">
+      <option value="all">كل الحركات</option>
+      <option value="month">شهر محدد</option>
+      <option value="year">سنة محددة</option>
+    </select>
+    <div id="monthFilterWrap" style="display:none">
+      <label for="accountMonth">اختر الشهر</label>
+      <input id="accountMonth" type="month" onchange="displayAccounts()">
+    </div>
+    <div id="yearFilterWrap" style="display:none">
+      <label for="accountYear">اختر السنة</label>
+      <input id="accountYear" type="number" min="2000" max="2100" step="1" onchange="displayAccounts()" placeholder="مثال: 2026">
+    </div>
+    <p class="small">التصفية تؤثر على التقرير وسجل الحركات للمزرعة الحالية فقط.</p>
+  </div>
+  <div class="card">
+    <h3>🌐 ملخص جميع المزارع</h3>
+    <div class="stat">إجمالي الإيرادات: <strong id="allFarmIncome">0</strong> جنيه</div>
+    <div class="stat">إجمالي المصروفات: <strong id="allFarmExpense">0</strong> جنيه</div>
+    <div class="stat">صافي جميع المزارع: <strong id="allFarmNet">0</strong> جنيه</div>
+    <div id="allFarmBreakdown"></div>
+  </div>
+  <div class="card">
     <h3>➕ تسجيل حركة مالية</h3>
     <form id="accountForm">
       <label for="accountType">نوع الحركة</label>
@@ -188,8 +213,12 @@ function save(){
     localStorage.setItem("mz_health",JSON.stringify(health));
     localStorage.setItem("mz_crops",JSON.stringify(crops));
     localStorage.setItem("mz_accounts",JSON.stringify(accounts));
+    return localStorage.getItem("mz_animals")===JSON.stringify(animals) &&
+      localStorage.getItem("mz_health")===JSON.stringify(health) &&
+      localStorage.getItem("mz_accounts")===JSON.stringify(accounts);
   }catch(e){
     alert("تعذر حفظ البيانات. تأكد من وجود مساحة متاحة في المتصفح.");
+    return false;
   }
 }
 function currentFarm(){return farms.find(f=>f.id===selectedFarm);}
@@ -208,6 +237,8 @@ function initialize(){
   document.getElementById("healthDate").value=today();
   document.getElementById("cropDate").value=today();
   document.getElementById("accountDate").value=today();
+  document.getElementById("accountMonth").value=today().slice(0,7);
+  document.getElementById("accountYear").value=today().slice(0,4);
 }
 function updateSelector(){
   document.getElementById("farmSelector").innerHTML=farms.map(f=>
@@ -234,7 +265,8 @@ function showCrops(){
   hideAll();document.getElementById("cropsSection").style.display="block";displayCrops();
 }
 function showAccounts(){
-  hideAll();document.getElementById("accountsSection").style.display="block";displayAccounts();
+  hideAll();document.getElementById("accountsSection").style.display="block";
+  updateAccountPeriod();displayAccounts();displayAllFarmAccounts();
 }
 function showHealth(){
   hideAll();document.getElementById("healthSection").style.display="block";
@@ -287,7 +319,8 @@ document.getElementById("animalForm").addEventListener("submit",function(e){
     weight:document.getElementById("animalWeight").value,
     notes:document.getElementById("animalNotes").value.trim()
   });
-  save();this.reset();displayAnimals();updateAnimalOptions();updateHome();
+  if(!save()){animals.pop();return;}
+  this.reset();displayAnimals();updateAnimalOptions();updateHome();
   alert("تم حفظ الحيوان بنجاح");
 });
 function displayAnimals(){
@@ -300,11 +333,20 @@ function displayAnimals(){
   ).join("")||'<div class="empty">لا توجد حيوانات مسجلة</div>';
 }
 function deleteAnimal(id){
+  const animal=animals.find(a=>a.id===id && a.farmId===selectedFarm);
+  if(!animal){alert("الحيوان غير موجود في المزرعة الحالية.");displayAnimals();return;}
   if(!confirm("هل أنت متأكد من حذف الحيوان وسجلاته الصحية؟"))return;
-  animals=animals.filter(a=>a.id!==id);
-  health=health.filter(h=>h.animalId!==id);
-  save();displayAnimals();updateAnimalOptions();displayHealth();updateHome();
-  alert("تم حذف الحيوان وسجلاته الصحية");
+  const oldAnimals=animals,oldHealth=health;
+  animals=animals.filter(a=>!(a.id===id && a.farmId===selectedFarm));
+  health=health.filter(h=>!(h.animalId===id && h.farmId===selectedFarm));
+  if(!save()){
+    animals=oldAnimals;health=oldHealth;
+    displayAnimals();
+    alert("لم يتم الحذف لأن حفظ البيانات لم يكتمل. بيانات الحيوان ما زالت محفوظة.");
+    return;
+  }
+  displayAnimals();updateAnimalOptions();displayHealth();updateHome();
+  alert("تم حذف الحيوان وسجلاته الصحية نهائيًا من هذه المزرعة.");
 }
 
 /* الملف الصحي */
@@ -331,7 +373,8 @@ document.getElementById("healthForm").addEventListener("submit",function(e){
     details:document.getElementById("healthDetails").value.trim(),
     treatment:document.getElementById("healthTreatment").value.trim()
   });
-  save();this.reset();document.getElementById("healthDate").value=today();
+  if(!save()){health.pop();return;}
+  this.reset();document.getElementById("healthDate").value=today();
   updateAnimalOptions();displayHealth();alert("تم حفظ الملف الصحي");
 });
 function displayHealth(){
@@ -345,7 +388,10 @@ function displayHealth(){
 }
 function deleteHealth(id){
   if(!confirm("هل تريد حذف هذا السجل الصحي؟"))return;
-  health=health.filter(h=>h.id!==id);save();displayHealth();
+  const oldHealth=health;
+  health=health.filter(h=>h.id!==id || h.farmId!==selectedFarm);
+  if(!save()){health=oldHealth;return;}
+  displayHealth();
 }
 
 /* المحاصيل */
@@ -358,7 +404,8 @@ document.getElementById("cropForm").addEventListener("submit",function(e){
     date:document.getElementById("cropDate").value,
     land:document.getElementById("cropLand").value.trim()
   });
-  save();this.reset();document.getElementById("cropDate").value=today();
+  if(!save()){crops.pop();return;}
+  this.reset();document.getElementById("cropDate").value=today();
   displayCrops();updateHome();alert("تم حفظ المحصول بنجاح");
 });
 function displayCrops(){
@@ -371,7 +418,10 @@ function displayCrops(){
 }
 function deleteCrop(id){
   if(!confirm("هل تريد حذف سجل المحصول؟"))return;
-  crops=crops.filter(c=>c.id!==id);save();displayCrops();updateHome();
+  const oldCrops=crops;
+  crops=crops.filter(c=>c.id!==id || c.farmId!==selectedFarm);
+  if(!save()){crops=oldCrops;return;}
+  displayCrops();updateHome();
 }
 
 /* الحسابات */
@@ -386,27 +436,65 @@ document.getElementById("accountForm").addEventListener("submit",function(e){
     amount,date:document.getElementById("accountDate").value,
     notes:document.getElementById("accountNotes").value.trim()
   });
-  save();this.reset();document.getElementById("accountDate").value=today();
-  displayAccounts();updateHome();alert("تم حفظ الحركة المالية");
+  if(!save()){accounts.pop();return;}
+  this.reset();document.getElementById("accountDate").value=today();
+  displayAccounts();displayAllFarmAccounts();updateHome();alert("تم حفظ الحركة المالية");
 });
-function displayAccounts(){
-  const farm=currentFarm(),tx=records(accounts);
+function updateAccountPeriod(){
+  const period=document.getElementById("accountPeriod").value;
+  document.getElementById("monthFilterWrap").style.display=period==="month"?"block":"none";
+  document.getElementById("yearFilterWrap").style.display=period==="year"?"block":"none";
+  displayAccounts();
+}
+function filteredCurrentFarmAccounts(){
+  const period=document.getElementById("accountPeriod").value;
+  let tx=records(accounts);
+  if(period==="month"){
+    const month=document.getElementById("accountMonth").value;
+    if(month)tx=tx.filter(x=>String(x.date||"").slice(0,7)===month);
+  }else if(period==="year"){
+    const year=document.getElementById("accountYear").value;
+    if(year)tx=tx.filter(x=>String(x.date||"").slice(0,4)===String(year));
+  }
+  return tx;
+}
+function totals(tx){
   const inc=tx.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.amount||0),0);
   const exp=tx.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount||0),0);
+  return {inc,exp,net:inc-exp};
+}
+function displayAccounts(){
+  const farm=currentFarm(),tx=filteredCurrentFarmAccounts(),t=totals(tx);
   document.getElementById("accountFarmName").textContent=farm?farm.name:"";
-  document.getElementById("totalIncome").textContent=money(inc);
-  document.getElementById("totalExpense").textContent=money(exp);
-  document.getElementById("netProfit").textContent=money(inc-exp);
-  document.getElementById("accountList").innerHTML=tx.slice().reverse().map(x=>
+  document.getElementById("totalIncome").textContent=money(t.inc);
+  document.getElementById("totalExpense").textContent=money(t.exp);
+  document.getElementById("netProfit").textContent=money(t.net);
+  document.getElementById("accountList").innerHTML=tx.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).map(x=>
     `<div class="item"><strong class="${x.type==="income"?"income":"expense"}">${x.type==="income"?"إيراد":"مصروف"}: ${money(x.amount)} جنيه</strong><br>
     البند: ${esc(x.category)}<br>التاريخ: ${esc(x.date)}<br>
     التفاصيل: ${esc(x.notes||"لا توجد")}<br>
     <button class="danger" onclick="deleteAccount('${esc(x.id)}')">حذف الحركة</button></div>`
-  ).join("")||'<div class="empty">لا توجد حركات مالية مسجلة لهذه المزرعة</div>';
+  ).join("")||'<div class="empty">لا توجد حركات مالية في الفترة المختارة لهذه المزرعة</div>';
+}
+function displayAllFarmAccounts(){
+  const t=totals(accounts);
+  document.getElementById("allFarmIncome").textContent=money(t.inc);
+  document.getElementById("allFarmExpense").textContent=money(t.exp);
+  document.getElementById("allFarmNet").textContent=money(t.net);
+  document.getElementById("allFarmBreakdown").innerHTML=farms.map(f=>{
+    const ft=totals(accounts.filter(x=>x.farmId===f.id));
+    return `<div class="item"><strong>${esc(f.name)}</strong><br>
+      الإيرادات: ${money(ft.inc)} جنيه<br>
+      المصروفات: ${money(ft.exp)} جنيه<br>
+      الصافي: ${money(ft.net)} جنيه</div>`;
+  }).join("")||'<div class="empty">لا توجد مزارع مسجلة</div>';
 }
 function deleteAccount(id){
   if(!confirm("هل تريد حذف هذه الحركة المالية؟"))return;
-  accounts=accounts.filter(x=>x.id!==id);save();displayAccounts();updateHome();
+  const oldAccounts=accounts;
+  accounts=accounts.filter(x=>x.id!==id || x.farmId!==selectedFarm);
+  if(!save()){accounts=oldAccounts;return;}
+  displayAccounts();displayAllFarmAccounts();updateHome();
 }
 
 initialize();
