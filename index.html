@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ق<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -223,9 +223,25 @@ document.getElementById("animalForm").addEventListener("submit",function(e){
 function displayAnimals(){
  document.getElementById("animalList").innerHTML=records(animals).map(a=>
  `<div class="item"><strong>${esc(a.name)}</strong><br>النوع: ${esc(a.type)}<br>العمر: ${esc(a.age)}<br>الوزن: ${esc(a.weight)} كجم<br>ملاحظات: ${esc(a.notes)}
+ <br><button onclick="showHealthFor('${esc(a.id)}')">الملف الصحي</button>
+ <button class="danger" onclick="deleteAnimal('${esc(a.id)}')">حذف الحيوان نهائياً</button></div>`).join("")||"لا توجد حيوانات مسجلة";
+}
+ document.getElementById("animalList").innerHTML=records(animals).map(a=>
+ `<div class="item"><strong>${esc(a.name)}</strong><br>النوع: ${esc(a.type)}<br>العمر: ${esc(a.age)}<br>الوزن: ${esc(a.weight)} كجم<br>ملاحظات: ${esc(a.notes)}
  <br><button onclick="showHealthFor('${esc(a.id)}')">الملف الصحي</button></div>`).join("")||"لا توجد حيوانات مسجلة";
 }
 function updateAnimalOptions(){
+ function deleteAnimal(id){
+ if(!confirm("هل أنت متأكد من حذف الحيوان نهائياً؟"))return;
+ animals=animals.filter(a=>a.id!==id);
+ health=health.filter(h=>h.animalId!==id);
+ save();
+ displayAnimals();
+ updateAnimalOptions();
+ displayHealth();
+ updateHome();
+ alert("تم حذف الحيوان نهائياً");
+ }
  document.getElementById("healthAnimal").innerHTML='<option value="">اختر الحيوان</option>'+records(animals).map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
 }
 function showHealthFor(animalId){showHealth();document.getElementById("healthAnimal").value=animalId;}
