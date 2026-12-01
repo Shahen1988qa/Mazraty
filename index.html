@@ -74,6 +74,12 @@ footer{text-align:center;background:#0e4c2b;color:white;padding:18px;font-size:1
 <div class="panel"><h3>حركة أعداد المواشي</h3><div id="wholeQtyStats"></div><div id="wholeQtyList"></div></div>
 <div class="panel"><h3>سجل مصروفات وإيرادات المزرعة</h3><div id="wholeMoneyList"></div></div>
 <div class="panel"><h3>إدارة العملاء والموردين</h3><form id="partyForm"><div class="grid"><div><label>اسم العميل / المورد *</label><input name="name" required></div><div><label>النوع</label><select name="type"><option>مورد مواشي</option><option>تاجر / عميل</option><option>محل أعلاف</option><option>صيدلية بيطرية</option><option>عامل</option><option>جهة أخرى</option></select></div><div><label>رقم الهاتف</label><input name="phone" type="tel"></div><div><label>ملاحظات</label><input name="note"></div></div><button class="btn">إضافة الطرف</button></form><div id="partyList"></div></div>
+  <div class="panel">
+<h3>كشف حساب عميل أو مورد</h3>
+<label>اختر العميل أو المورد</label>
+<select id="partyStatement"></select>
+<div id="partyStatementResult"></div>
+  </div>
 <div class="panel"><h3>إدارة المزرعة الجديدة</h3><p class="muted">الأقسام التالية مستقلة عن الحركات القديمة. أي سجل جديد هنا يدخل في الحسابات النهائية الجديدة مرة واحدة فقط.</p><div class="grid">
 <button class="btn" type="button" onclick="farmModule('deals')">＋ 🐄 بيع وشراء المواشي</button><button class="btn" type="button" onclick="farmModule('feed')">＋ 🌾 الأعلاف والموردين</button><button class="btn" type="button" onclick="farmModule('costs')">＋ 🧾 المصروفات</button><button class="btn" type="button" onclick="farmModule('payroll')">＋ 👷 الرواتب والأجور</button><button class="btn gold" type="button" onclick="farmModule('report')">📊 الحسابات النهائية</button>
 </div></div>
