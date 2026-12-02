@@ -110,7 +110,12 @@ footer{text-align:center;background:#0b4728;color:#e8f5eb;padding:19px;font-size
 </div><label>البيان / ملاحظات</label><textarea name="note" placeholder="مثال: شراء 100 عجل من المورد..."></textarea><button class="btn">حفظ الحركة</button></form><div class="notice">في حركة الدخول والخروج: اكتب إجمالي قيمة الصفقة في خانة القيمة. البرنامج يحسب سعر الرأس تلقائيًا من الإجمالي ÷ العدد. المصروفات والإيرادات تسجل بالقيمة المالية مباشرة.</div></div>
 <div class="panel"><h3>حركة أعداد المواشي</h3><div id="wholeQtyStats"></div><div id="wholeQtyList"></div></div>
 <div class="panel"><h3>سجل مصروفات وإيرادات المزرعة</h3><div id="wholeMoneyList"></div></div>
-<div class="panel"><h3>إدارة العملاء والموردين</h3><form id="partyForm"><div class="grid"><div><label>اسم العميل / المورد *</label><input name="name" required></div><div><label>النوع</label><select name="type"><option>مورد مواشي</option><option>تاجر / عميل</option><option>محل أعلاف</option><option>صيدلية بيطرية</option><option>عامل</option><option>جهة أخرى</option></select></div><div><label>رقم الهاتف</label><input name="phone" type="tel"></div><div><label>ملاحظات</label><input name="note"></div></div><button class="btn">إضافة الطرف</button></form><div id="partyList"></div></div>
+<div class="panel"><h3>إدارة العملاء والموردين</h3><form id="partyForm"><div class="grid"><div><label>اسم العميل / المورد *</label><input name="name" required></div><div><label>النوع</label><select name="type"><option>مورد مواشي</option><option>تاجر / عميل</option><option>محل أعلاف</option><option>صيدلية بيطرية</option><option>عامل</option><option>جهة أخرى</option></select></div><div><label>رقم الهاتف</label><input name="phone" type="tel"></div><div><label>ملاحظات</label><input name="note"></div></div><button class="btn">إضافة الطرف</button></form><div id="partyList"></div></div><div class="panel">
+<h3>كشف حساب العملاء والموردين</h3>
+<label>اختيار العميل أو المورد</label>
+<select id="partyStatement"></select>
+<div id="partyStatementResult"></div>
+</div>
 <div class="panel"><h3>إدارة المزرعة الجديدة</h3><p class="muted">الأقسام التالية مستقلة عن الحركات القديمة. أي سجل جديد هنا يدخل في الحسابات النهائية الجديدة مرة واحدة فقط.</p><div class="grid">
 <button class="btn" type="button" onclick="farmModule('deals')">🐄 بيع وشراء المواشي</button><button class="btn" type="button" onclick="farmModule('feed')">🌾 الأعلاف والموردين</button><button class="btn" type="button" onclick="farmModule('costs')">🧾 المصروفات</button><button class="btn" type="button" onclick="farmModule('payroll')">👷 الرواتب والأجور</button><button class="btn gold" type="button" onclick="farmModule('report')">📊 الحسابات النهائية</button>
 </div></div>
